@@ -94,6 +94,9 @@ def _metric(db: sqlite3.Connection, series_id: str, label: str, unit: str,
     if series_id == "STLFSI4":
         source = "Federal Reserve Bank of St. Louis"
         source_url = "https://fred.stlouisfed.org/series/STLFSI4"
+    if series_id in {"A191RL1Q225SBEA", "DTWEXBGS"}:
+        source = "BEA" if series_id == "A191RL1Q225SBEA" else "Federal Reserve"
+        source_url = f"https://fred.stlouisfed.org/series/{series_id}"
     checked = item["checked_at"]
     try:
         checked_at = datetime.fromisoformat(checked.replace("Z", "+00:00"))
@@ -253,24 +256,57 @@ def _fed_sep_projection_metrics(db: sqlite3.Connection) -> list[dict[str, Any]]:
     return result
 
 
+def _fred_history(db: sqlite3.Connection, series: str) -> list[tuple[str, float]]:
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fred_observations'").fetchone():
+        return []
+    rows = db.execute(
+        "SELECT observation_date,value_numeric FROM fred_observations WHERE series_id=? "
+        "AND value_numeric IS NOT NULL ORDER BY observation_date DESC,realtime_start DESC,id DESC",
+        (series,),
+    )
+    values = {}
+    for day, value in rows:
+        if day not in values:
+            values[day] = float(value)
+    return list(values.items())
+
+
+def _pce_yoy_metric(db: sqlite3.Connection) -> dict[str, Any]:
+    history = _fred_history(db, "PCEPI")
+    base = {"id": "PCE_YOY", "label": "Инфляция PCE, год к году", "unit": "%",
+            "value": None, "status": "Нет данных", "source": "Нет данных"}
+    if not history:
+        return base
+    day, value = history[0]
+    current = date.fromisoformat(day)
+    prior = next((v for d, v in history if date.fromisoformat(d).year == current.year - 1
+                  and date.fromisoformat(d).month == current.month), None)
+    if prior is None or prior <= 0:
+        return base
+    return {**base, "value": round((value / prior - 1) * 100, 2),
+            "as_of": day, "checked_at": datetime.now(UTC).isoformat(),
+            "source": "BEA через FRED", "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+            "status": "устарело" if (datetime.now(UTC).date() - current).days > 75 else "актуально"}
+
+
 def _fed_policy_factors(db: sqlite3.Connection, metrics: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Explain observable inputs without combining them into a rate forecast."""
     by_id = {metric["id"]: metric for metric in metrics}
     factors: list[dict[str, Any]] = []
-    cpi = by_id.get("CUSR0000SA0", {})
+    cpi = by_id.get("PCE_YOY", {})
     if cpi.get("value") is not None:
         gap = round(float(cpi["value"]) - 2.0, 2)
         tilt = "к более жёсткой политике" if gap > 0.25 else "к более мягкой политике" if gap < -0.25 else "без выраженного наклона"
         factors.append({
-            "id": "inflation_gap", "label": "Инфляция против цели 2%",
+            "id": "inflation_gap", "label": "Инфляция PCE против цели 2%",
             "value": f"{float(cpi['value']):.2f}% г/г; отклонение {gap:+.2f} п.п.",
             "tilt": tilt,
-            "explanation": "Сравнение headline CPI с долгосрочной целью ФРС; это давление одного фактора, не прогноз решения.",
-            "as_of": cpi.get("as_of"), "source": "BLS; цель ФРС 2%",
+            "explanation": "Годовое изменение PCE сравнивается с долгосрочной целью ФРС. Наклон отражает один фактор.",
+            "as_of": cpi.get("as_of"), "source": "BEA через FRED",
             "source_url": cpi.get("source_url", "https://www.bls.gov/cpi/")
         })
     else:
-        factors.append({"id":"inflation_gap","label":"Инфляция против цели 2%","value":"Нет данных","tilt":"не оценён","explanation":"Нет актуального headline CPI.","source":"Нет данных"})
+        factors.append({"id":"inflation_gap","label":"Инфляция PCE против цели 2%","value":"Нет данных","tilt":"не оценён","explanation":"Нет сопоставимых значений PCE год к году.","source":"Нет данных"})
 
     labor = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone()
     labor_rows = db.execute(
@@ -312,8 +348,42 @@ def _fed_policy_factors(db: sqlite3.Connection, metrics: list[dict[str, Any]]) -
     if not any(f["id"] == "expost_real_policy_rate" for f in factors):
         factors.append({"id":"expost_real_policy_rate","label":"Простая ex-post реальная ставка","value":"Нет данных","tilt":"не оценён","explanation":"Нужны действующий диапазон и базовый CPI.","source":"Нет данных"})
 
-    factors.append({"id":"growth","label":"Рост экономики","value":"Нет данных в опубликованном снимке","tilt":"не оценён","explanation":"В macro.json нет актуального темпа GDP, пригодного для объяснения решения.","source":"Нет данных"})
-    factors.append({"id":"exchange_rate","label":"Курс доллара","value":"Нет данных","tilt":"не оценён","explanation":"Ряд доллара не включён в текущий экспорт; валютное давление не оценивается.","source":"Нет данных"})
+    growth = _fred_history(db, "A191RL1Q225SBEA")
+    if growth:
+        day, value = growth[0]
+        previous = growth[1] if len(growth) > 1 else None
+        comparison = f"; ранее {previous[1]:.2f}% ({previous[0]})" if previous else ""
+        factors.append({
+            "id": "growth", "label": "Рост реального ВВП США",
+            "value": f"{value:.2f}% в годовом выражении{comparison}",
+            "tilt": "не определён без оценки потенциального роста",
+            "explanation": "Темп к предыдущему кварталу с пересчётом на год. Сильный спрос может поддерживать инфляцию, но один темп ВВП не определяет решение ФРС.",
+            "as_of": day, "source": "BEA через FRED",
+            "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+        })
+    else:
+        factors.append({"id":"growth","label":"Рост экономики","value":"Нет данных","tilt":"не оценён","explanation":"Нет квартального темпа реального ВВП.","source":"Нет данных"})
+
+    dollar = _fred_history(db, "DTWEXBGS")
+    prior = None
+    if dollar:
+        current_day = date.fromisoformat(dollar[0][0])
+        target_day = current_day - timedelta(days=90)
+        prior = next((row for row in dollar if date.fromisoformat(row[0]) <= target_day), None)
+        if prior and (target_day - date.fromisoformat(prior[0])).days > 10:
+            prior = None
+    if prior and prior[1] > 0 and dollar[0][1] > 0:
+        change = (dollar[0][1] / prior[1] - 1) * 100
+        factors.append({
+            "id": "exchange_rate", "label": "Широкий индекс доллара США",
+            "value": f"{dollar[0][1]:.2f}; {change:+.2f}% с {prior[0]}",
+            "tilt": "зависит от переноса курса в цены",
+            "explanation": "Укрепление доллара может снижать импортные цены и сдерживать спрос. Эффект зависит от причин изменения курса.",
+            "as_of": dollar[0][0], "source": "Federal Reserve через FRED",
+            "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
+        })
+    else:
+        factors.append({"id":"exchange_rate","label":"Широкий индекс доллара США","value":"Нет сопоставимых данных за 90 дней","tilt":"не оценён","explanation":"Для изменения курса нужны два наблюдения с сопоставимыми датами.","source":"Нет данных"})
     return factors
 
 
@@ -365,6 +435,8 @@ def build(db_path: Path) -> dict[str, Any]:
             ("CES0000000001", "Занятость вне сельского хозяйства", "тыс. человек",
              "observations", 45),
             ("STLFSI4", "Стресс финансовых рынков", "индекс", "fred_observations", 14),
+            ("A191RL1Q225SBEA", "Рост реального ВВП США", "% годовых", "fred_observations", 120),
+            ("DTWEXBGS", "Широкий индекс доллара США", "индекс", "fred_observations", 14),
             ("FED_RESERVE_BALANCES", "Резервы банков ФРС", "млн USD", "observations", 14),
             ("FED_TREASURY_CASH_HOLDINGS", "Счёт Казначейства в ФРС", "млн USD",
              "observations", 14),
@@ -381,6 +453,7 @@ def build(db_path: Path) -> dict[str, Any]:
         ]
         metrics.extend(_fed_policy_metrics(connection))
         metrics.extend(_fed_sep_projection_metrics(connection))
+        metrics.append(_pce_yoy_metric(connection))
         policy_factors = _fed_policy_factors(connection, metrics)
     metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
