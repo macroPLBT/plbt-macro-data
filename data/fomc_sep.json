@@ -135,5 +135,557 @@
         "current": 3.6
       }
     ]
+  },
+  "distribution": {
+    "gdp": [
+      {
+        "year": 2026,
+        "median": {
+          "previous": 2.3,
+          "current": 2.9
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.2,
+            "high": 2.4
+          },
+          "current": {
+            "low": 2.8,
+            "high": 2.9
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.1,
+            "high": 2.6
+          },
+          "current": {
+            "low": 2.7,
+            "high": 3.2
+          }
+        }
+      },
+      {
+        "year": 2027,
+        "median": {
+          "previous": 2.4,
+          "current": 2.5
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.2,
+            "high": 2.6
+          },
+          "current": {
+            "low": 2.2,
+            "high": 2.5
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.9
+          },
+          "current": {
+            "low": 1.5,
+            "high": 2.7
+          }
+        }
+      },
+      {
+        "year": 2028,
+        "median": {
+          "previous": 2.2,
+          "current": 2.2
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.1,
+            "high": 2.3
+          },
+          "current": {
+            "low": 2.2,
+            "high": 2.4
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 1.8,
+            "high": 2.6
+          },
+          "current": {
+            "low": 1.6,
+            "high": 2.6
+          }
+        }
+      },
+      {
+        "year": 2029,
+        "median": {
+          "previous": 2.1,
+          "current": 2.3
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.2
+          },
+          "current": {
+            "low": 2.1,
+            "high": 2.4
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 1.8,
+            "high": 2.4
+          },
+          "current": {
+            "low": 1.8,
+            "high": 2.5
+          }
+        }
+      }
+    ],
+    "unemployment": [
+      {
+        "year": 2026,
+        "median": {
+          "previous": 4.1,
+          "current": 4.1
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 4.1,
+            "high": 4.2
+          },
+          "current": {
+            "low": 4.1,
+            "high": 4.1
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 4.0,
+            "high": 4.3
+          },
+          "current": {
+            "low": 4.0,
+            "high": 4.2
+          }
+        }
+      },
+      {
+        "year": 2027,
+        "median": {
+          "previous": 4.1,
+          "current": 4.2
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 4.0,
+            "high": 4.2
+          },
+          "current": {
+            "low": 4.1,
+            "high": 4.4
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 4.0,
+            "high": 4.5
+          },
+          "current": {
+            "low": 4.0,
+            "high": 4.6
+          }
+        }
+      },
+      {
+        "year": 2028,
+        "median": {
+          "previous": 4.1,
+          "current": 4.2
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 4.0,
+            "high": 4.2
+          },
+          "current": {
+            "low": 4.1,
+            "high": 4.5
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 3.9,
+            "high": 4.4
+          },
+          "current": {
+            "low": 3.9,
+            "high": 4.7
+          }
+        }
+      },
+      {
+        "year": 2029,
+        "median": {
+          "previous": 4.1,
+          "current": 4.2
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 4.0,
+            "high": 4.3
+          },
+          "current": {
+            "low": 4.0,
+            "high": 4.3
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 3.8,
+            "high": 4.4
+          },
+          "current": {
+            "low": 3.8,
+            "high": 4.5
+          }
+        }
+      }
+    ],
+    "pce": [
+      {
+        "year": 2026,
+        "median": {
+          "previous": 3.7,
+          "current": 3.7
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 3.5,
+            "high": 3.7
+          },
+          "current": {
+            "low": 3.6,
+            "high": 3.7
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.9,
+            "high": 3.8
+          },
+          "current": {
+            "low": 3.2,
+            "high": 3.8
+          }
+        }
+      },
+      {
+        "year": 2027,
+        "median": {
+          "previous": 2.3,
+          "current": 2.4
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.2,
+            "high": 2.5
+          },
+          "current": {
+            "low": 2.2,
+            "high": 2.6
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.6
+          },
+          "current": {
+            "low": 2.0,
+            "high": 2.6
+          }
+        }
+      },
+      {
+        "year": 2028,
+        "median": {
+          "previous": 2.1,
+          "current": 2.2
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.2
+          },
+          "current": {
+            "low": 2.1,
+            "high": 2.3
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.2
+          },
+          "current": {
+            "low": 2.0,
+            "high": 2.4
+          }
+        }
+      },
+      {
+        "year": 2029,
+        "median": {
+          "previous": 2.0,
+          "current": 2.0
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.0
+          },
+          "current": {
+            "low": 2.0,
+            "high": 2.1
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.0
+          },
+          "current": {
+            "low": 2.0,
+            "high": 2.1
+          }
+        }
+      }
+    ],
+    "core_pce": [
+      {
+        "year": 2026,
+        "median": {
+          "previous": 3.4,
+          "current": 3.3
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 3.3,
+            "high": 3.4
+          },
+          "current": {
+            "low": 3.3,
+            "high": 3.4
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.8,
+            "high": 3.5
+          },
+          "current": {
+            "low": 3.1,
+            "high": 3.6
+          }
+        }
+      },
+      {
+        "year": 2027,
+        "median": {
+          "previous": 2.5,
+          "current": 2.7
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.3,
+            "high": 2.6
+          },
+          "current": {
+            "low": 2.6,
+            "high": 2.9
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.1,
+            "high": 2.7
+          },
+          "current": {
+            "low": 2.2,
+            "high": 3.0
+          }
+        }
+      },
+      {
+        "year": 2028,
+        "median": {
+          "previous": 2.2,
+          "current": 2.3
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.2
+          },
+          "current": {
+            "low": 2.2,
+            "high": 2.4
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.3
+          },
+          "current": {
+            "low": 2.1,
+            "high": 2.4
+          }
+        }
+      },
+      {
+        "year": 2029,
+        "median": {
+          "previous": 2.0,
+          "current": 2.0
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.0
+          },
+          "current": {
+            "low": 2.0,
+            "high": 2.1
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.0,
+            "high": 2.1
+          },
+          "current": {
+            "low": 2.0,
+            "high": 2.1
+          }
+        }
+      }
+    ],
+    "rate": [
+      {
+        "year": 2026,
+        "median": {
+          "previous": 4.1,
+          "current": 4.1
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 4.1,
+            "high": 4.4
+          },
+          "current": {
+            "low": 4.1,
+            "high": 4.1
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 3.9,
+            "high": 4.4
+          },
+          "current": {
+            "low": 4.1,
+            "high": 4.1
+          }
+        }
+      },
+      {
+        "year": 2027,
+        "median": {
+          "previous": 4.1,
+          "current": 4.6
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 3.6,
+            "high": 4.4
+          },
+          "current": {
+            "low": 4.6,
+            "high": 4.9
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 3.1,
+            "high": 4.4
+          },
+          "current": {
+            "low": 3.6,
+            "high": 4.9
+          }
+        }
+      },
+      {
+        "year": 2028,
+        "median": {
+          "previous": 3.9,
+          "current": 4.1
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 3.1,
+            "high": 4.1
+          },
+          "current": {
+            "low": 3.9,
+            "high": 4.6
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 3.1,
+            "high": 4.1
+          },
+          "current": {
+            "low": 3.6,
+            "high": 4.9
+          }
+        }
+      },
+      {
+        "year": 2029,
+        "median": {
+          "previous": 3.6,
+          "current": 3.6
+        },
+        "central_tendency": {
+          "previous": {
+            "low": 3.1,
+            "high": 3.6
+          },
+          "current": {
+            "low": 3.4,
+            "high": 3.9
+          }
+        },
+        "range": {
+          "previous": {
+            "low": 2.9,
+            "high": 3.9
+          },
+          "current": {
+            "low": 3.1,
+            "high": 4.1
+          }
+        }
+      }
+    ]
   }
 }

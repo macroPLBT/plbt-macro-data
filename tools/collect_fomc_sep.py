@@ -76,23 +76,54 @@ def parse_projections(page: str, current: date, previous: date) -> dict:
              "PCE inflation": "pce", "Core PCE inflation 4": "core_pce",
              "Federal funds rate": "rate"}
     variables = {}
+    distribution = {}
+    def interval(raw: str) -> dict[str, float] | None:
+        value = raw.strip().replace("−", "-")
+        if not value:
+            return None
+        parts = re.split(r"\s*[–-]\s*", value)
+        if len(parts) == 1:
+            number = float(parts[0])
+            return {"low": number, "high": number}
+        if len(parts) == 2:
+            low, high = map(float, parts)
+            if low <= high:
+                return {"low": low, "high": high}
+        raise ValueError(f"Invalid SEP range: {raw!r}")
+
     for i, row in enumerate(rows[:-1]):
         if not row or row[0] not in names:
             continue
         prior = rows[i + 1]
         if not prior or not prior[0].endswith(" projection"):
             raise ValueError("Missing previous projection")
+        if len(row) < 16 or len(prior) < 16:
+            raise ValueError("SEP table is missing median, central tendency or range columns")
+        key = names[row[0]]
         values = []
-        for year, before, after in zip(years, prior[1:6], row[1:6], strict=True):
-            if not before or not after or year.lower() == "longer run":
-                continue
-            values.append({"year": int(year), "previous": float(before), "current": float(after)})
-        variables[names[row[0]]] = values
+        distributions = []
+        groups = ((1, 6), (6, 11), (11, 16))
+        for column, year in enumerate(years[:4]):
+            median_previous = float(prior[1 + column])
+            median_current = float(row[1 + column])
+            values.append({"year": int(year), "previous": median_previous, "current": median_current})
+            central_previous = interval(prior[6 + column])
+            central_current = interval(row[6 + column])
+            range_previous = interval(prior[11 + column])
+            range_current = interval(row[11 + column])
+            distributions.append({
+                "year": int(year),
+                "median": {"previous": median_previous, "current": median_current},
+                "central_tendency": {"previous": central_previous, "current": central_current},
+                "range": {"previous": range_previous, "current": range_current},
+            })
+        variables[key] = values
+        distribution[key] = distributions
     if not variables.get("rate"):
         raise ValueError("Missing federal funds rate projection")
     return {"previous_date": previous.isoformat(), "current_date": current.isoformat(),
             "source": BASE + "/monetarypolicy/fomcprojtabl" + current.strftime("%Y%m%d") + ".htm",
-            "years": variables["rate"], "variables": variables}
+            "years": variables["rate"], "variables": variables, "distribution": distribution}
 
 
 def fetch(url: str) -> str:
