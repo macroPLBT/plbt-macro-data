@@ -123,3 +123,36 @@ def financial_stress_regime(stress: list[tuple[str, float]],
         latest["dollar_as_of"] = end[0].isoformat()
     return {**latest, "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
             "dollar_url": "https://fred.stlouisfed.org/series/DTWEXBGS"}
+
+
+def risk_market_inputs(series: dict[str, list[tuple[str, float]]],
+                       today: date) -> list[dict]:
+    """Report risk-market observations without turning them into a trading signal."""
+    definitions = {
+        "VIXCLS": ("VIX", "индексных пунктов", "https://fred.stlouisfed.org/series/VIXCLS", 10),
+        "BAMLH0A0HYM2": ("Спред high-yield США", "п.п.",
+                         "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", 10),
+        "BAMLC0A0CM": ("Спред корпоративных облигаций США", "п.п.",
+                       "https://fred.stlouisfed.org/series/BAMLC0A0CM", 10),
+        "NFCI": ("Условия финансового рынка США", "пункта индекса",
+                 "https://fred.stlouisfed.org/series/NFCI", 18),
+    }
+    result = []
+    for key, (label, unit, source, max_age) in definitions.items():
+        rows = sorted((date.fromisoformat(day), float(value)) for day, value in series.get(key, [])
+                      if date.fromisoformat(day) <= today)
+        if not rows:
+            continue
+        end_day, value = rows[-1]
+        if (today - end_day).days > max_age:
+            continue
+        target = end_day - timedelta(days=28)
+        start = next((row for row in reversed(rows[:-1]) if row[0] <= target), None)
+        change = None
+        if start and (target - start[0]).days <= 10:
+            change = round(value - start[1], 3)
+        result.append({"id": key, "label": label, "value": round(value, 3), "unit": unit,
+                       "as_of": end_day.isoformat(), "change_28d": change,
+                       "source_url": source,
+                       "note": "Отдельный рыночный показатель; не самостоятельный сигнал сделки."})
+    return result

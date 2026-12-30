@@ -24,6 +24,7 @@ from tools.macro_regimes import (
     financial_stress_regime,
     growth_inflation_regime,
     liquidity_regime,
+    risk_market_inputs,
     rate_cycle,
 )
 from tools.policy_rate_comparison import compare_policy_rates
@@ -692,6 +693,10 @@ def build(db_path: Path) -> dict[str, Any]:
         regimes["rates"] = rate_cycle(_fred_history(connection, "DFEDTARU"))
         regimes["risk"] = financial_stress_regime(_fred_history(connection, "STLFSI4"),
                                                  _fred_history(connection, "DTWEXBGS"))
+        regimes["risk_inputs"] = risk_market_inputs({
+            series: _fred_history(connection, series)
+            for series in ("VIXCLS", "BAMLH0A0HYM2", "BAMLC0A0CM", "NFCI")
+        }, datetime.now(UTC).date())
         history_quality = [audit_history(s, _fred_history(connection, s)) for s in HISTORY_SERIES]
     metrics.append(_next_fomc_metric())
     policy_factors.extend(ecb_policy_factors(_eurostat_ea(), _ecb_rates(), datetime.now(UTC).date()))
