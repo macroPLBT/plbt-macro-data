@@ -242,6 +242,40 @@ def audit(snapshot: dict[str, Any], now: datetime | None = None) -> list[dict[st
                         expected_removed = [item for item in before if item not in after]
                         if added != expected_added or removed != expected_removed:
                             add("error", "statement_diff_math", f"{bank_id} added/removed signals do not match the two lists")
+    communications = snapshot.get("fomc_communications")
+    sep = communications.get("sep_comparison") if isinstance(communications, dict) else None
+    dot_distribution = sep.get("dot_distribution") if isinstance(sep, dict) else None
+    if not isinstance(dot_distribution, dict) or not dot_distribution:
+        add("error", "sep_dot_distribution", "SEP rate participant distribution is missing")
+    else:
+        for horizon, bins in dot_distribution.items():
+            if not isinstance(horizon, str) or not isinstance(bins, list) or not bins:
+                add("error", "sep_dot_bins", "each SEP horizon needs a non-empty bin list")
+                continue
+            previous_high: float | None = None
+            previous_total = current_total = 0
+            for bin_row in bins:
+                if not isinstance(bin_row, dict):
+                    add("error", "sep_dot_bin", f"{horizon} contains a non-object bin")
+                    continue
+                low, high = bin_row.get("low"), bin_row.get("high")
+                if (isinstance(low, bool) or isinstance(high, bool)
+                        or not isinstance(low, (int, float)) or not isinstance(high, (int, float))
+                        or low >= high or (previous_high is not None and low <= previous_high)):
+                    add("error", "sep_dot_range", f"{horizon} has invalid or overlapping bins")
+                    continue
+                previous_high = high
+                for field, tally in (("previous_count", "previous"), ("current_count", "current")):
+                    count = bin_row.get(field)
+                    if type(count) is not int or count < 0 or count > 20:
+                        add("error", "sep_dot_count", f"{horizon} has invalid {field}")
+                        continue
+                    if tally == "previous":
+                        previous_total += count
+                    else:
+                        current_total += count
+            if not 1 <= previous_total <= 20 or not 1 <= current_total <= 20:
+                add("error", "sep_dot_total", f"{horizon} participant totals must be between 1 and 20")
     return findings
 
 
