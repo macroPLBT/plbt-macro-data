@@ -1,6 +1,12 @@
 name: Update PLBT macro data
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - config.yaml
+      - tools/export_macro.py
+      - tools/check_macro_quality.py
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
