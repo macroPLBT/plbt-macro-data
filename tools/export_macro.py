@@ -439,9 +439,14 @@ def _fomc_communications() -> dict[str, Any] | None:
                                      "added": " ".join(after[k:l])})
     sep_path = ROOT / "data" / "fomc_sep.json"
     sep = json.loads(sep_path.read_text(encoding="utf-8")) if sep_path.exists() else None
+    minutes_path = ROOT / "data" / "fomc_minutes.json"
+    minutes = json.loads(minutes_path.read_text(encoding="utf-8")) if minutes_path.exists() else None
+    curated_minutes = data.get("minutes") or {}
+    if minutes and minutes.get("meeting_date") == curated_minutes.get("meeting_date"):
+        minutes["summary"] = curated_minutes.get("summary", [])
     return {"verified_on": data.get("verified_on"), "verification": "curated",
             "chair": data.get("chair"), "previous": previous, "current": current,
-            "comparison": comparison, "minutes": data.get("minutes"),
+            "comparison": comparison, "minutes": minutes or curated_minutes,
             "sep_comparison": sep or data.get("sep_comparison"), "excerpt_diff": excerpt_diff}
 
 
