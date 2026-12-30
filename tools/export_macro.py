@@ -432,6 +432,24 @@ def _fomc_communications() -> dict[str, Any] | None:
             "sep_comparison": data.get("sep_comparison")}
 
 
+def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -> dict | None:
+    path = ROOT / "data" / "fomc_survey.json"
+    schedule_path = ROOT / "data" / "fomc_schedule.json"
+    if not path.exists() or not schedule_path.exists():
+        return None
+    survey = json.loads(path.read_text(encoding="utf-8"))
+    schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
+    reference = reference or datetime.now(UTC).date()
+    meeting = next((m["end"] for m in sorted(schedule["meetings"], key=lambda m: m["end"])
+                    if m.get("rate_decision", True) and date.fromisoformat(m["end"]) >= reference), None)
+    point = next((p for p in survey["points"] if p["date"] == meeting), None)
+    last_change = next((m.get("as_of") for m in metrics
+                        if m["id"] == "FED_POLICY_LAST_CHANGE"), None)
+    return {"survey_date": survey["survey_date"], "due_date": survey["due_date"],
+            "source_url": survey["source_url"], "meeting": meeting, "point": point,
+            "superseded": bool(last_change and last_change > survey["due_date"])}
+
+
 def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:
     schedule_path = ROOT / "data" / "fomc_schedule.json"
     missing = {
@@ -524,7 +542,7 @@ def build(db_path: Path) -> dict[str, Any]:
     return {"schema_version": 1, "generated_at": datetime.now(UTC).isoformat(),
             "metrics": metrics, "sources": list(source_health.values()),
             "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
-            "market_regimes": regimes}
+            "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics)}
 
 
 def main() -> None:
