@@ -9,6 +9,7 @@ import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 BOUNDS: dict[str, tuple[float, float]] = {
     "FED_IORB": (-10, 50),
@@ -207,7 +208,11 @@ def audit(snapshot: dict[str, Any], now: datetime | None = None) -> list[dict[st
                 add("error", "statement_order", f"{bank_id} statement dates must be chronological")
             for field in ("previous_source", "current_source"):
                 url = row.get(field)
-                if not isinstance(url, str) or not url.startswith("https://") or host not in url.split("/", 3)[2].lower():
+                parsed_url = urlsplit(url) if isinstance(url, str) else None
+                hostname = (parsed_url.hostname or "").lower() if parsed_url else ""
+                official_host = hostname == host or hostname.endswith("." + host)
+                if (not parsed_url or parsed_url.scheme != "https" or not official_host
+                        or parsed_url.username or parsed_url.password or parsed_url.port not in (None, 443)):
                     add("error", "statement_source", f"{bank_id} needs an official HTTPS {field}")
             if bank_id != "FED":
                 diff = row.get("automatic_phrase_diff")
@@ -217,10 +222,26 @@ def audit(snapshot: dict[str, Any], now: datetime | None = None) -> list[dict[st
                       or diff.get("previous_source") != row.get("previous_source")
                       or diff.get("current_source") != row.get("current_source")):
                     add("error", "statement_diff_consistency", f"{bank_id} diff metadata must match its bank row")
-                elif not all(isinstance(diff.get(field), list) for field in (
-                    "previous_signals", "current_signals", "added_signals", "removed_signals"
-                )):
-                    add("error", "statement_diff_signals", f"{bank_id} diff signals must be lists")
+                else:
+                    signal_fields = ("previous_signals", "current_signals", "added_signals", "removed_signals")
+                    signal_lists = [diff.get(field) for field in signal_fields]
+                    known_signals = {
+                        "raise", "hold", "lower", "inflation_pressure", "inflation_easing",
+                        "activity_resilient", "activity_weaker", "conditional_guidance",
+                    }
+                    valid_lists = all(
+                        isinstance(values, list) and all(isinstance(item, str) for item in values)
+                        and len(values) == len(set(values)) and set(values) <= known_signals
+                        for values in signal_lists
+                    )
+                    if not valid_lists:
+                        add("error", "statement_diff_signals", f"{bank_id} diff signals must be unique known labels")
+                    else:
+                        before, after, added, removed = signal_lists
+                        expected_added = [item for item in after if item not in before]
+                        expected_removed = [item for item in before if item not in after]
+                        if added != expected_added or removed != expected_removed:
+                            add("error", "statement_diff_math", f"{bank_id} added/removed signals do not match the two lists")
     return findings
 
 
