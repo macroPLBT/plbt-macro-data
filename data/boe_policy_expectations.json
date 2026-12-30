@@ -1,0 +1,64 @@
+{
+  "survey_month": "2026-12",
+  "published_on": "2026-12-18",
+  "source_url": "https://www.bankofengland.co.uk/markets/market-intelligence/survey-results/2026/market-participants-survey-results-december-2026",
+  "points": [
+    {
+      "meeting_date": "2026-12-17",
+      "p25": 4.0,
+      "median": 4.25,
+      "p75": 4.25,
+      "responses": 87
+    },
+    {
+      "meeting_date": "2027-02-04",
+      "p25": 4.25,
+      "median": 4.25,
+      "p75": 4.25,
+      "responses": 87
+    },
+    {
+      "meeting_date": "2027-03-18",
+      "p25": 4.25,
+      "median": 4.25,
+      "p75": 4.5,
+      "responses": 87
+    },
+    {
+      "meeting_date": "2027-04-29",
+      "p25": 4.25,
+      "median": 4.5,
+      "p75": 4.5,
+      "responses": 87
+    },
+    {
+      "meeting_date": "2027-06-17",
+      "p25": 4.25,
+      "median": 4.5,
+      "p75": 4.5,
+      "responses": 87
+    },
+    {
+      "meeting_date": "2027-07-29",
+      "p25": 4.25,
+      "median": 4.5,
+      "p75": 4.5,
+      "responses": 87
+    },
+    {
+      "meeting_date": "2027-09-16",
+      "p25": 4.25,
+      "median": 4.5,
+      "p75": 4.5,
+      "responses": 87
+    },
+    {
+      "meeting_date": "2027-11-04",
+      "p25": 4.25,
+      "median": 4.25,
+      "p75": 4.5,
+      "responses": 87
+    }
+  ],
+  "collected_at": "2026-12-30T05:52:35.819128+00:00"
+}

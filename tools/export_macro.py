@@ -483,7 +483,30 @@ def _central_bank_schedule() -> list[dict]:
 
 def _central_bank_policy() -> dict | None:
     path = ROOT / "data" / "central_bank_policy.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    if not path.exists():
+        return None
+    policy = json.loads(path.read_text(encoding="utf-8"))
+    survey_path = ROOT / "data" / "boe_policy_expectations.json"
+    if survey_path.exists():
+        survey = json.loads(survey_path.read_text(encoding="utf-8"))
+        today = datetime.now(UTC).date()
+        future = [point for point in survey.get("points", [])
+                  if date.fromisoformat(point["meeting_date"]) >= today]
+        boe = next((bank for bank in policy["banks"] if bank.get("id") == "BoE"), None)
+        if future and boe:
+            path_text = ", ".join(f"{point['meeting_date']}: {point['median']:g}%"
+                                   for point in future[:4])
+            next_point = future[0]
+            boe["expectation_as_of"] = survey.get("published_on")
+            boe["expectation"] = (
+                f"Опрос участников рынка: медиана после заседания {next_point['meeting_date']} "
+                f"{next_point['median']:g}% (p25–p75 {next_point['p25']:g}–{next_point['p75']:g}%, "
+                f"ответов {next_point['responses']})."
+            )
+            boe["expectation_source"] = survey["source_url"]
+            boe["trajectory"] = f"Медианный опросный путь: {path_text}. Это не решение MPC."
+            boe["trajectory_source"] = survey["source_url"]
+    return policy
 
 
 def _eurostat_ea() -> dict | None:
