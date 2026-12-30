@@ -176,6 +176,51 @@ def audit(snapshot: dict[str, Any], now: datetime | None = None) -> list[dict[st
             add("error", "health_status", "source health status does not match metrics", name)
     for name in health.keys() - source_totals.keys():
         add("error", "orphan_source_health", "source health has no corresponding metric", name)
+
+    statement_diffs = snapshot.get("central_bank_statement_diffs")
+    if not isinstance(statement_diffs, dict) or not isinstance(statement_diffs.get("banks"), list):
+        add("error", "statement_diffs", "central bank statement comparisons must include a banks list")
+    else:
+        banks = {row.get("id"): row for row in statement_diffs["banks"] if isinstance(row, dict)}
+        required_hosts = {
+            "FED": "federalreserve.gov",
+            "ECB": "ecb.europa.eu",
+            "BoE": "bankofengland.co.uk",
+            "BoJ": "boj.or.jp",
+        }
+        if set(banks) != set(required_hosts):
+            add("error", "statement_bank_coverage", "statement comparisons must cover FED, ECB, BoE and BoJ")
+        for bank_id, host in required_hosts.items():
+            row = banks.get(bank_id)
+            if row is None:
+                continue
+            for field in ("previous_date", "current_date"):
+                try:
+                    parsed_date = date.fromisoformat(row.get(field, ""))
+                except (TypeError, ValueError):
+                    parsed_date = None
+                if parsed_date is None:
+                    add("error", "statement_date", f"{bank_id} needs valid {field}")
+            previous_date = row.get("previous_date", "")
+            current_date = row.get("current_date", "")
+            if isinstance(previous_date, str) and isinstance(current_date, str) and previous_date >= current_date:
+                add("error", "statement_order", f"{bank_id} statement dates must be chronological")
+            for field in ("previous_source", "current_source"):
+                url = row.get(field)
+                if not isinstance(url, str) or not url.startswith("https://") or host not in url.split("/", 3)[2].lower():
+                    add("error", "statement_source", f"{bank_id} needs an official HTTPS {field}")
+            if bank_id != "FED":
+                diff = row.get("automatic_phrase_diff")
+                if not isinstance(diff, dict) or diff.get("method") != "automatic_phrase_dictionary":
+                    add("error", "statement_diff_method", f"{bank_id} needs a labeled automatic phrase diff")
+                elif (diff.get("previous_date") != previous_date or diff.get("current_date") != current_date
+                      or diff.get("previous_source") != row.get("previous_source")
+                      or diff.get("current_source") != row.get("current_source")):
+                    add("error", "statement_diff_consistency", f"{bank_id} diff metadata must match its bank row")
+                elif not all(isinstance(diff.get(field), list) for field in (
+                    "previous_signals", "current_signals", "added_signals", "removed_signals"
+                )):
+                    add("error", "statement_diff_signals", f"{bank_id} diff signals must be lists")
     return findings
 
 
