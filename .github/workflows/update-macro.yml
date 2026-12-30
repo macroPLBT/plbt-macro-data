@@ -8,6 +8,9 @@ on:
       - tools/export_macro.py
       - tools/macro_regimes.py
       - tools/collect_fomc_survey.py
+      - tools/collect_ecb_fx.py
+      - tools/chair_history.py
+      - data/chair_speech_history.json
       - tools/check_macro_quality.py
       - data/fomc_communications.json
   schedule:
@@ -47,6 +50,11 @@ jobs:
           if ! python -m tools.collect_fomc_survey data/fomc_survey.json; then
             echo "::warning::NY Fed survey unavailable; retaining the previous released survey."
           fi
+      - name: Collect ECB reference exchange rates
+        run: |
+          if ! python -m tools.collect_ecb_fx data/fx_reference.json; then
+            echo "::warning::ECB rates unavailable; retaining previous reference rates."
+          fi
       - name: Export the public macro snapshot
         run: python -m tools.export_macro macro.json
       - name: Check generated snapshot quality
@@ -57,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/fomc_survey.json
+          git add macro.json data/fomc_survey.json data/fx_reference.json
           git commit -m "Update macro data snapshot"
           git push
 

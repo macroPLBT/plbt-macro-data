@@ -459,6 +459,14 @@ def _chair_history() -> dict | None:
     return {"verified_on": data["verified_on"], **link_speeches(data["speeches"], data["decisions"])}
 
 
+def _fx_reference() -> dict | None:
+    path = ROOT / "data" / "fx_reference.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {**data, "observations": data["observations"][-30:]}
+
+
 def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:
     schedule_path = ROOT / "data" / "fomc_schedule.json"
     missing = {
@@ -552,7 +560,7 @@ def build(db_path: Path) -> dict[str, Any]:
             "metrics": metrics, "sources": list(source_health.values()),
             "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
             "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics),
-            "chair_history": _chair_history()}
+            "chair_history": _chair_history(), "fx_reference": _fx_reference()}
 
 
 def main() -> None:
