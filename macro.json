@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T01:06:50.026204+00:00",
+  "metrics": [
+    {
+      "id": "FED_IORB",
+      "label": "Ставка IORB",
+      "value": "4.15",
+      "unit": "%",
+      "as_of": "2026-12-30",
+      "checked_at": "2026-12-30T01:06:18.105713Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
+    },
+    {
+      "id": "SOFR",
+      "label": "SOFR",
+      "value": "4.22",
+      "unit": "%",
+      "as_of": "2026-12-28",
+      "checked_at": "2026-12-30T01:06:17.833945Z",
+      "source": "NY Fed",
+      "source_url": "https://markets.newyorkfed.org/",
+      "status": "актуально"
+    },
+    {
+      "id": "DGS10",
+      "label": "Доходность США 10 лет",
+      "value": "5.07",
+      "unit": "%",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T01:06:17.136634Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
+    },
+    {
+      "id": "DGS2",
+      "label": "Доходность США 2 года",
+      "value": "4.85",
+      "unit": "%",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T01:06:17.136634Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
+    },
+    {
+      "id": "UST_2S10S",
+      "label": "Спред 10Y–2Y",
+      "value": "0.22",
+      "unit": "п.п.",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T01:06:17.136634Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
+    },
+    {
+      "id": "DFII10",
+      "label": "Реальная доходность 10 лет",
+      "value": "2.89",
+      "unit": "%",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T01:06:17.272665Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
+    },
+    {
+      "id": "CUSR0000SA0",
+      "label": "ИПЦ, год к году",
+      "value": 3.73,
+      "unit": "% г/г",
+      "as_of": "2026-11-01",
+      "checked_at": "2026-12-30T01:06:16.639215Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
+    },
+    {
+      "id": "CUSR0000SA0L1E",
+      "label": "Базовый ИПЦ, год к году",
+      "value": 2.93,
+      "unit": "% г/г",
+      "as_of": "2026-11-01",
+      "checked_at": "2026-12-30T01:06:16.639215Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
+    },
+    {
+      "id": "LNS14000000",
+      "label": "Безработица США",
+      "value": "4.0",
+      "unit": "%",
+      "as_of": "2026-11",
+      "checked_at": "2026-12-30T01:06:16.639215Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
+    },
+    {
+      "id": "CES0000000001",
+      "label": "Занятость вне сельского хозяйства",
+      "value": "159209",
+      "unit": "тыс. человек",
+      "as_of": "2026-11",
+      "checked_at": "2026-12-30T01:06:16.639215Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
+    },
+    {
+      "id": "STLFSI4",
+      "label": "Стресс финансовых рынков",
+      "value": "-0.2358",
+      "unit": "индекс",
+      "as_of": "2026-12-18",
+      "checked_at": "2026-12-30T01:06:34.371287Z",
+      "source": "Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
+      "status": "актуально"
+    },
+    {
+      "id": "FED_RESERVE_BALANCES",
+      "label": "Резервы банков ФРС",
+      "value": "3006153",
+      "unit": "млн USD",
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T01:06:49.936921Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
+    },
+    {
+      "id": "FED_TREASURY_CASH_HOLDINGS",
+      "label": "Счёт Казначейства в ФРС",
+      "value": "225",
+      "unit": "млн USD",
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T01:06:49.936921Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
+    },
+    {
+      "id": "FED_REVERSE_REPO_TOTAL",
+      "label": "Обратное РЕПО ФРС",
+      "value": "319755",
+      "unit": "млн USD",
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T01:06:49.936921Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
+    },
+    {
+      "id": "FED_TOTAL_ASSETS",
+      "label": "Активы ФРС",
+      "value": "6758063",
+      "unit": "млн USD",
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T01:06:49.936921Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
+    }
+  ],
+  "sources": [
+    {
+      "source": "Federal Reserve",
+      "metrics": 5,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T01:06:49.936921Z",
+      "status": "актуально"
+    },
+    {
+      "source": "NY Fed",
+      "metrics": 1,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T01:06:17.833945Z",
+      "status": "актуально"
+    },
+    {
+      "source": "Treasury",
+      "metrics": 4,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T01:06:17.272665Z",
+      "status": "актуально"
+    },
+    {
+      "source": "BLS",
+      "metrics": 4,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T01:06:16.639215Z",
+      "status": "актуально"
+    },
+    {
+      "source": "Federal Reserve Bank of St. Louis",
+      "metrics": 1,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T01:06:34.371287Z",
+      "status": "актуально"
+    }
+  ]
+}
