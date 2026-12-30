@@ -1,0 +1,30 @@
+{
+  "verified_on": "2026-12-30",
+  "scope": "Selected public remarks by Chair Kevin Warsh, not a complete corpus",
+  "speeches": [
+    {
+      "date": "2026-07-14",
+      "title": "Выступление в Конгрессе",
+      "terms": ["inflation", "price stability"],
+      "source": "https://www.federalreserve.gov/newsevents/testimony/warsh20260714a.htm"
+    },
+    {
+      "date": "2026-08-28",
+      "title": "Симпозиум в Джексон-Хоуле",
+      "terms": ["inflation", "productivity"],
+      "source": "https://www.federalreserve.gov/newsevents/speech/warsh20260828a.htm"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Конференция о производительности и занятости",
+      "terms": ["productivity", "labor"],
+      "source": "https://www.federalreserve.gov/newsevents/speech/warsh20261116a.htm"
+    }
+  ],
+  "decisions": [
+    {"date": "2026-07-29", "action": "пауза", "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"},
+    {"date": "2026-09-16", "action": "повышение", "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"},
+    {"date": "2026-10-28", "action": "пауза", "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"},
+    {"date": "2026-12-09", "action": "повышение", "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"}
+  ]
+}

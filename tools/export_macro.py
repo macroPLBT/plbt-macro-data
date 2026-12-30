@@ -11,6 +11,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from tools.chair_history import link_speeches
 from tools.macro_regimes import (
     financial_stress_regime,
     growth_inflation_regime,
@@ -450,6 +451,14 @@ def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -
             "superseded": bool(last_change and last_change > survey["due_date"])}
 
 
+def _chair_history() -> dict | None:
+    path = ROOT / "data" / "chair_speech_history.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {"verified_on": data["verified_on"], **link_speeches(data["speeches"], data["decisions"])}
+
+
 def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:
     schedule_path = ROOT / "data" / "fomc_schedule.json"
     missing = {
@@ -542,7 +551,8 @@ def build(db_path: Path) -> dict[str, Any]:
     return {"schema_version": 1, "generated_at": datetime.now(UTC).isoformat(),
             "metrics": metrics, "sources": list(source_health.values()),
             "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
-            "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics)}
+            "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics),
+            "chair_history": _chair_history()}
 
 
 def main() -> None:
