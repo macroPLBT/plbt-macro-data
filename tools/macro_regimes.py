@@ -2,7 +2,8 @@
 
 These are live descriptive estimates, not point-in-time backtest signals.
 """
-from datetime import date
+from datetime import date, timedelta
+from itertools import pairwise
 
 
 def _advance(state: str | None, pending: str | None, count: int,
@@ -48,3 +49,47 @@ def growth_inflation_regime(gdp: list[tuple[str, float]], pce: list[tuple[str, f
             "growth_band": [1.5, 2.5], "inflation_band": [1.75, 2.25],
             "sources": ["https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
                         "https://fred.stlouisfed.org/series/PCEPI"]}
+
+
+def liquidity_regime(reserves: list[tuple[str, float]]) -> dict | None:
+    """Four-week change in reserve balances, confirmed across two weekly observations."""
+    rows = sorted((date.fromisoformat(d), v) for d, v in reserves if v > 0)
+    state = pending = None
+    count = 0
+    latest = None
+    for i in range(4, len(rows)):
+        window = rows[i-4:i+1]
+        if any(not 5 <= (b[0] - a[0]).days <= 9 for a, b in pairwise(window)):
+            state = pending = None
+            count = 0
+            latest = None
+            continue
+        change = (window[-1][1] / window[0][1] - 1) * 100
+        state, pending, count = _advance(state, pending, count, change, -1, 1)
+        latest = {"as_of": window[-1][0].isoformat(), "from": window[0][0].isoformat(),
+                  "change_pct": round(change, 2), "state": state}
+    if latest is None:
+        return None
+    return {**latest, "source_url": "https://www.federalreserve.gov/releases/h41/",
+            "method": "four_week_reserves_two_week_confirmation"}
+
+
+def rate_cycle(target: list[tuple[str, float]]) -> dict | None:
+    """Describe net target-rate movement over 90 days from observed upper bounds."""
+    rows = sorted((date.fromisoformat(d), v) for d, v in target)
+    if not rows:
+        return None
+    day, value = rows[-1]
+    cutoff = day - timedelta(days=90)
+    prior = next((r for r in reversed(rows) if r[0] <= cutoff), None)
+    if not prior or (cutoff - prior[0]).days > 7:
+        return None
+    delta = round((value - prior[1]) * 100, 2)
+    window = [prior] + [r for r in rows if r[0] > prior[0]]
+    moves = [b[1] - a[1] for a, b in pairwise(window) if b[1] != a[1]]
+    direction = ("mixed" if any(v > 0 for v in moves) and any(v < 0 for v in moves)
+                 else "hiking" if moves and moves[-1] > 0
+                 else "cutting" if moves and moves[-1] < 0 else "unchanged")
+    return {"as_of": day.isoformat(), "from": prior[0].isoformat(), "change_bp": delta,
+            "state": direction,
+            "source_url": "https://fred.stlouisfed.org/series/DFEDTARU"}

@@ -11,7 +11,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from tools.macro_regimes import growth_inflation_regime
+from tools.macro_regimes import growth_inflation_regime, liquidity_regime, rate_cycle
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
@@ -291,6 +291,20 @@ def _pce_yoy_metric(db: sqlite3.Connection) -> dict[str, Any]:
             "status": "устарело" if (datetime.now(UTC).date() - current).days > 75 else "актуально"}
 
 
+def _reserve_history(db: sqlite3.Connection) -> list[tuple[str, float]]:
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone():
+        return []
+    rows = db.execute(
+        "SELECT period_code,value_numeric FROM observations WHERE series_id='FED_RESERVE_BALANCES' "
+        "AND value_numeric IS NOT NULL ORDER BY period_code DESC,id DESC"
+    )
+    values = {}
+    for day, value in rows:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) and day not in values:
+            values[day] = float(value)
+    return list(values.items())
+
+
 def _fed_policy_factors(db: sqlite3.Connection, metrics: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Explain observable inputs without combining them into a rate forecast."""
     by_id = {metric["id"]: metric for metric in metrics}
@@ -483,6 +497,8 @@ def build(db_path: Path) -> dict[str, Any]:
         policy_factors = _fed_policy_factors(connection, metrics)
         regimes = growth_inflation_regime(_fred_history(connection, "A191RL1Q225SBEA"),
                                            _fred_history(connection, "PCEPI"))
+        regimes["liquidity"] = liquidity_regime(_reserve_history(connection))
+        regimes["rates"] = rate_cycle(_fred_history(connection, "DFEDTARU"))
     metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
