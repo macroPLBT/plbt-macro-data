@@ -437,10 +437,12 @@ def _fomc_communications() -> dict[str, Any] | None:
             if operation != "equal":
                 excerpt_diff.append({"removed": " ".join(before[i:j]),
                                      "added": " ".join(after[k:l])})
+    sep_path = ROOT / "data" / "fomc_sep.json"
+    sep = json.loads(sep_path.read_text(encoding="utf-8")) if sep_path.exists() else None
     return {"verified_on": data.get("verified_on"), "verification": "curated",
             "chair": data.get("chair"), "previous": previous, "current": current,
             "comparison": comparison, "minutes": data.get("minutes"),
-            "sep_comparison": data.get("sep_comparison"), "excerpt_diff": excerpt_diff}
+            "sep_comparison": sep or data.get("sep_comparison"), "excerpt_diff": excerpt_diff}
 
 
 def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -> dict | None:
