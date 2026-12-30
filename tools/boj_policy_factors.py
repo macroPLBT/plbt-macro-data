@@ -4,7 +4,8 @@ from datetime import date
 from tools.ecb_policy_factors import period_end
 
 
-def policy_factors(gdp: dict | None, today: date, cpi: dict | None = None) -> list[dict]:
+def policy_factors(gdp: dict | None, today: date, cpi: dict | None = None,
+                   labour: dict | None = None) -> list[dict]:
     result = []
     if cpi and cpi.get("area") == "JP" and cpi.get("points"):
         point = cpi["points"][-1]
@@ -22,6 +23,28 @@ def policy_factors(gdp: dict | None, today: date, cpi: dict | None = None) -> li
                        "по национальному индексу. Порог ±0,25 п.п. условный.",
                        "as_of": point["period"], "source": "Statistics Bureau Japan",
                        "source_url": cpi["source"]})
+    if labour and labour.get("area") == "JP" and labour.get("points"):
+        points = labour["points"]
+        point = points[-1]
+        tilt = "не оценён"
+        value = f"{point['value']:g}%"
+        if len(points) >= 2:
+            a = period_end(point["period"])
+            b = period_end(points[-2]["period"])
+            if a.year * 12 + a.month == b.year * 12 + b.month + 1:
+                delta = round(point["value"] - points[-2]["value"], 2)
+                value += f" · {delta:+g} п.п. к предыдущему месяцу"
+                if delta >= 0.2:
+                    tilt = "к более мягкой политике"
+                elif delta <= -0.2:
+                    tilt = "к более жёсткой политике"
+        if (today - period_end(point["period"])).days > 75:
+            tilt = "не оценён · устарело"
+        result.append({"id": "boj_unemployment", "label": "Банк Японии · безработица",
+                       "value": value, "tilt": tilt, "explanation": "Сезонно скорректированный "
+                       "уровень безработицы. Порог изменения 0,2 п.п. условный.",
+                       "as_of": point["period"], "source": "Statistics Bureau Japan",
+                       "source_url": labour["source"]})
     if not gdp or gdp.get("area") != "JP" or not gdp.get("points"):
         return result
     point = gdp["points"][-1]
