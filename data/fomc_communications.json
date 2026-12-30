@@ -47,6 +47,7 @@
       "decision": "Диапазон сохранён",
       "vote_for": 10,
       "vote_against": 2,
+      "guidance_excerpt": "The accumulation of more information will help the Committee determine the policy stance appropriate",
       "topics": {
         "activity": "Сильный рост активности",
         "labor": "Занятость растёт в соответствии с рабочей силой",
@@ -60,6 +61,7 @@
       "decision": "Диапазон повышен на 25 б.п.",
       "vote_for": 12,
       "vote_against": 0,
+      "guidance_excerpt": "Today's policy action will help support a timely return of inflation",
       "topics": {
         "activity": "Сильный рост активности",
         "labor": "Занятость растёт в соответствии с рабочей силой",

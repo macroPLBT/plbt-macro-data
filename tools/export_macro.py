@@ -8,6 +8,7 @@ import re
 import sqlite3
 from contextlib import closing
 from datetime import UTC, date, datetime, timedelta
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -428,10 +429,18 @@ def _fomc_communications() -> dict[str, Any] | None:
         if before and after:
             comparison.append({"topic": label, "previous": before, "current": after,
                                "changed": before != after})
+    before = previous.get("guidance_excerpt", "").split()
+    after = current.get("guidance_excerpt", "").split()
+    excerpt_diff = []
+    if before and after:
+        for operation, i, j, k, l in SequenceMatcher(None, before, after).get_opcodes():
+            if operation != "equal":
+                excerpt_diff.append({"removed": " ".join(before[i:j]),
+                                     "added": " ".join(after[k:l])})
     return {"verified_on": data.get("verified_on"), "verification": "curated",
             "chair": data.get("chair"), "previous": previous, "current": current,
             "comparison": comparison, "minutes": data.get("minutes"),
-            "sep_comparison": data.get("sep_comparison")}
+            "sep_comparison": data.get("sep_comparison"), "excerpt_diff": excerpt_diff}
 
 
 def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -> dict | None:
