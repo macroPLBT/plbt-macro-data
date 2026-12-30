@@ -1,0 +1,179 @@
+{
+  "verified_on": "2026-12-30",
+  "method": "ФРС: ручная сводка и отдельный словарный collector FOMC; ЕЦБ, BoE и BoJ: автоматическая сверка ограниченного словаря официальных текстов.",
+  "banks": [
+    {
+      "id": "FED",
+      "name": "ФРС",
+      "previous_date": "2026-10-28",
+      "current_date": "2026-12-09",
+      "previous_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "current_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "decision_previous": "Диапазон сохранён; голосование 10–2.",
+      "decision_current": "Диапазон повышен на 25 б.п.; голосование 12–0.",
+      "changes": [
+        {
+          "topic": "Решение",
+          "previous": "Пауза",
+          "current": "Повышение на 25 б.п."
+        },
+        {
+          "topic": "Указания",
+          "previous": "Ожидание дополнительных данных",
+          "current": "Обоснование текущего повышения"
+        },
+        {
+          "topic": "Инфляция",
+          "previous": "Повышенная",
+          "current": "Повышенная"
+        }
+      ]
+    },
+    {
+      "id": "ECB",
+      "name": "ЕЦБ",
+      "previous_date": "2026-10-29",
+      "current_date": "2026-12-17",
+      "previous_source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+      "current_source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "decision_previous": "Три ключевые ставки сохранены без изменений.",
+      "decision_current": "Три ключевые ставки повышены на 25 б.п.",
+      "changes": [
+        {
+          "topic": "Решение",
+          "previous": "Пауза",
+          "current": "Повышение на 25 б.п."
+        },
+        {
+          "topic": "Инфляция",
+          "previous": "Ужесточение условий может сдержать инфляцию",
+          "current": "Энергетический шок стал устойчивее и усилил ближние инфляционные риски"
+        },
+        {
+          "topic": "Активность",
+          "previous": "Ужесточение условий давит на рост",
+          "current": "Рост продолжается, но замедлился"
+        }
+      ],
+      "automatic_phrase_diff": {
+        "previous_date": "2026-10-29",
+        "current_date": "2026-12-17",
+        "previous_source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+        "current_source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+        "previous_signals": [
+          "hold"
+        ],
+        "current_signals": [
+          "raise",
+          "inflation_pressure",
+          "activity_resilient"
+        ],
+        "added_signals": [
+          "raise",
+          "inflation_pressure",
+          "activity_resilient"
+        ],
+        "removed_signals": [
+          "hold"
+        ],
+        "method": "automatic_phrase_dictionary"
+      }
+    },
+    {
+      "id": "BoE",
+      "name": "Банк Англии",
+      "previous_date": "2026-11-04",
+      "current_date": "2026-12-16",
+      "previous_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+      "current_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "decision_previous": "Ставка повышена на 25 б.п.; голосование 8–1.",
+      "decision_current": "Ставка сохранена; голосование 5–4, четверо предпочли повышение.",
+      "changes": [
+        {
+          "topic": "Решение",
+          "previous": "Повышение на 25 б.п.",
+          "current": "Пауза при близком голосовании"
+        },
+        {
+          "topic": "Энергия и инфляция",
+          "previous": "Энергия дорожает, инфляционный нажим усиливается",
+          "current": "Энергия подешевела, ожидаемый пик инфляции ниже"
+        },
+        {
+          "topic": "Дальнейшие шаги",
+          "previous": "Дальнейшее решение зависит от данных",
+          "current": "Новое повышение возможно в феврале при подтверждении давления"
+        }
+      ],
+      "automatic_phrase_diff": {
+        "previous_date": "2026-11-04",
+        "current_date": "2026-12-16",
+        "previous_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+        "current_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+        "previous_signals": [
+          "raise",
+          "inflation_pressure",
+          "conditional_guidance"
+        ],
+        "current_signals": [
+          "hold",
+          "inflation_pressure",
+          "inflation_easing",
+          "conditional_guidance"
+        ],
+        "added_signals": [
+          "hold",
+          "inflation_easing"
+        ],
+        "removed_signals": [
+          "raise"
+        ],
+        "method": "automatic_phrase_dictionary"
+      }
+    },
+    {
+      "id": "BoJ",
+      "name": "Банк Японии",
+      "previous_date": "2026-10-30",
+      "current_date": "2026-12-18",
+      "previous_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
+      "current_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "decision_previous": "Ставка overnight call около 1,25%; голосование 8–1.",
+      "decision_current": "Ставка overnight call около 1,50%; голосование 7–2.",
+      "changes": [
+        {
+          "topic": "Решение",
+          "previous": "Ставка около 1,25%",
+          "current": "Повышение до около 1,50%"
+        },
+        {
+          "topic": "Инфляция",
+          "previous": "Цель 2% в фокусе",
+          "current": "Базовая инфляция около цели, остаются риски отклонения вверх"
+        },
+        {
+          "topic": "Дальнейшие шаги",
+          "previous": "Публичный текст не задаёт точного следующего шага",
+          "current": "Продолжать повышать ставку с учётом данных и рисков"
+        }
+      ],
+      "automatic_phrase_diff": {
+        "previous_date": "2026-10-30",
+        "current_date": "2026-12-18",
+        "previous_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
+        "current_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+        "previous_signals": [],
+        "current_signals": [
+          "raise",
+          "activity_resilient"
+        ],
+        "added_signals": [
+          "raise",
+          "activity_resilient"
+        ],
+        "removed_signals": [],
+        "method": "automatic_phrase_dictionary"
+      }
+    }
+  ]
+}

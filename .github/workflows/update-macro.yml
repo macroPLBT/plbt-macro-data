@@ -45,6 +45,8 @@ on:
       - tools/verify_central_bank_heads.py
       - data/central_bank_heads.json
       - tools/collect_fed_chair_speeches.py
+      - tools/collect_central_bank_statement_diffs.py
+      - data/central_bank_statement_diffs.json
       - data/chair_speech_history.json
   schedule:
     - cron: "17 6 * * *"
@@ -107,6 +109,11 @@ jobs:
         run: |
           if ! python -m tools.collect_fomc_statements data/fomc_statement_signals.json; then
             echo "::warning::Statements unavailable; retaining previous comparison."
+          fi
+      - name: Compare ECB, BoE and BoJ statements
+        run: |
+          if ! python -m tools.collect_central_bank_statement_diffs data/central_bank_statement_diffs.json; then
+            echo "::warning::Statement comparison unavailable; retaining previous comparison."
           fi
       - name: Collect ECB policy rates
         run: |
@@ -178,8 +185,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/japan_labour.json requirements.txt data/japan_cpi.json data/japan_gdp.json data/fomc_survey.json data/boe_policy_expectations.json data/ecb_policy_expectations.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json data/central_bank_policy.json data/central_bank_schedule.json data/fomc_schedule.json data/central_bank_heads.json data/chair_speech_history.json
+          git add macro.json data/japan_labour.json requirements.txt data/japan_cpi.json data/japan_gdp.json data/fomc_survey.json data/boe_policy_expectations.json data/ecb_policy_expectations.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json data/central_bank_policy.json data/central_bank_schedule.json data/fomc_schedule.json data/central_bank_heads.json data/chair_speech_history.json data/central_bank_statement_diffs.json
           git commit -m "Update macro data snapshot"
           git push
-
-

@@ -538,6 +538,11 @@ def _central_bank_policy() -> dict | None:
     return policy
 
 
+def _central_bank_statement_diffs() -> dict | None:
+    path = ROOT / "data" / "central_bank_statement_diffs.json"
+    return json.loads(path.read_text(encoding="utf-8-sig")) if path.exists() else None
+
+
 def _central_bank_heads() -> dict | None:
     path = ROOT / "data" / "central_bank_heads.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -728,6 +733,7 @@ def build(db_path: Path) -> dict[str, Any]:
               "central_bank_schedule": _central_bank_schedule(),
               "central_bank_policy": _central_bank_policy(),
               "central_bank_heads": _central_bank_heads(),
+              "central_bank_statement_diffs": _central_bank_statement_diffs(),
               "policy_rate_comparison": compare_policy_rates(metrics, _ecb_rates(), _bis_rates()),
             "chair_history": _chair_history(), "fx_reference": _fx_reference(),
             "history_quality": history_quality}
