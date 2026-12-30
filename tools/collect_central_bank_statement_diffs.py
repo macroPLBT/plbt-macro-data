@@ -146,7 +146,17 @@ def update_bank(data: dict, bank_id: str, statements: list[dict]) -> None:
     bank = next((row for row in data["banks"] if row["id"] == bank_id), None)
     if bank is None:
         raise ValueError(f"Unknown bank {bank_id}")
-    bank["automatic_phrase_diff"] = make_diff(previous, current)
+    for statement in (previous, current):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(statement.get("date", ""))):
+            raise ValueError(f"Invalid or missing statement date for {bank_id}")
+        if not str(statement.get("source", "")).startswith("https://"):
+            raise ValueError(f"Invalid or missing official source for {bank_id}")
+        if not isinstance(statement.get("signals"), list):
+            raise ValueError(f"Invalid signals for {bank_id}")
+    if previous["date"] >= current["date"]:
+        raise ValueError(f"Statements are not in chronological order for {bank_id}")
+    new_diff = make_diff(previous, current)
+    bank["automatic_phrase_diff"] = new_diff
     bank["previous_date"], bank["current_date"] = previous["date"], current["date"]
     bank["previous_source"], bank["current_source"] = previous["source"], current["source"]
 
@@ -240,10 +250,13 @@ def collect_boj(today: date | None = None) -> list[dict]:
         if len(statements) == 2:
             break
     statements = sorted(statements, key=lambda row: row["date"])
-    if len(statements) >= 2 and statements[-2]["rate_pct"] is not None and statements[-1]["rate_pct"] is not None:
-        previous_rate, current_rate = statements[-2]["rate_pct"], statements[-1]["rate_pct"]
-        action = "raise" if current_rate > previous_rate else "lower" if current_rate < previous_rate else "hold"
-        statements[-1]["signals"].insert(0, action)
+    if len(statements) < 2:
+        raise ValueError("BoJ archive has fewer than two released policy decisions")
+    if statements[-2]["rate_pct"] is None or statements[-1]["rate_pct"] is None:
+        raise ValueError("BoJ rate is missing from one of the latest two decision PDFs")
+    previous_rate, current_rate = statements[-2]["rate_pct"], statements[-1]["rate_pct"]
+    action = "raise" if current_rate > previous_rate else "lower" if current_rate < previous_rate else "hold"
+    statements[-1]["signals"].insert(0, action)
     return statements
 
 
