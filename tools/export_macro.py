@@ -537,6 +537,11 @@ def _central_bank_policy() -> dict | None:
     return policy
 
 
+def _central_bank_heads() -> dict | None:
+    path = ROOT / "data" / "central_bank_heads.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def _ecb_period_month(period: str) -> str:
     month_names = {name: index for index, name in enumerate(
         ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
@@ -717,6 +722,7 @@ def build(db_path: Path) -> dict[str, Any]:
               "bis_rates": _bis_rates(),
               "central_bank_schedule": _central_bank_schedule(),
               "central_bank_policy": _central_bank_policy(),
+              "central_bank_heads": _central_bank_heads(),
               "policy_rate_comparison": compare_policy_rates(metrics, _ecb_rates(), _bis_rates()),
             "chair_history": _chair_history(), "fx_reference": _fx_reference(),
             "history_quality": history_quality}

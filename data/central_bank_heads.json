@@ -1,0 +1,38 @@
+{
+  "verified_on": "2026-12-30",
+  "banks": {
+    "FED": {
+      "name": "Kevin Warsh",
+      "role": "Председатель ФРС",
+      "source": "https://www.federalreserve.gov/aboutthefed/bios/board/warsh.htm",
+      "directory": "https://www.federalreserve.gov/aboutthefed/bios/board/default.htm",
+      "term_end": "2030-05-21"
+    },
+    "ECB": {
+      "name": "Christine Lagarde",
+      "role": "Президент ЕЦБ",
+      "source": "https://www.ecb.europa.eu/ecb/decisions/html/cvlagarde.en.html",
+      "directory": "https://www.ecb.europa.eu/ecb/orga/html/index.en.html",
+      "term_end": "2027-02-07",
+      "successor": "Pablo Hernández de Cos",
+      "successor_start": "2027-02-08",
+      "successor_source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html"
+    },
+    "BoE": {
+      "name": "Andrew Bailey",
+      "role": "Управляющий Банка Англии",
+      "source": "https://www.bankofengland.co.uk/about/people/governors",
+      "directory": "https://www.bankofengland.co.uk/about/people/governors"
+    },
+    "BoJ": {
+      "name": "Kazuo Ueda",
+      "aliases": [
+        "UEDA Kazuo"
+      ],
+      "role": "Управляющий Банка Японии",
+      "source": "https://www.boj.or.jp/en/about/organization/policyboard/gv_ueda.htm",
+      "directory": "https://www.boj.or.jp/en/about/organization/policyboard/gv_ueda.htm",
+      "term_end": "2028-04-08"
+    }
+  }
+}
