@@ -32,10 +32,10 @@
       "last_decision": "Ставка сохранена на 4,00%; голосование 5–4, четверо голосовали за повышение до 4,25%.",
       "last_decision_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
       "expectation_as_of": "2026-12-04",
-      "expectation": "Опрос участников рынка: большинство ожидало повышения либо в декабре, либо в феврале; сроки не были уверенными. Декабрьское решение уже известно.",
-      "expectation_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
-      "trajectory": "Комитет разделился 5–4; протокол указывает, что дальнейшее повышение возможно уже в феврале.",
-      "trajectory_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+      "expectation": "Декабрьский опрос: медиана 4,25% после заседания 4 февраля 2027 (87 ответов); 57,9% средней вероятности дали уровню 4,25%, 28,4% — 4,50% (86 ответов).",
+      "expectation_source": "https://www.bankofengland.co.uk/markets/market-intelligence/survey-results/2026/market-participants-survey-results-december-2026",
+      "trajectory": "Медианная пиковая ставка в опросе — 4,50%; далее ответы показывают постепенное снижение. Это опрос, не решение MPC.",
+      "trajectory_source": "https://www.bankofengland.co.uk/markets/market-intelligence/survey-results/2026/market-participants-survey-results-december-2026"
     },
     {
       "id": "BoJ",
