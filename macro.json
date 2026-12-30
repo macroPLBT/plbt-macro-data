@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T03:15:25.657525+00:00",
+  "generated_at": "2026-12-30T03:24:36.927086+00:00",
   "metrics": [
     {
       "id": "FED_IORB",
@@ -8,7 +8,7 @@
       "value": "4.15",
       "unit": "%",
       "as_of": "2026-12-30",
-      "checked_at": "2026-12-30T03:14:51.027731Z",
+      "checked_at": "2026-12-30T03:23:33.993773Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -19,7 +19,7 @@
       "value": "4.22",
       "unit": "%",
       "as_of": "2026-12-28",
-      "checked_at": "2026-12-30T03:14:50.623940Z",
+      "checked_at": "2026-12-30T03:23:33.502175Z",
       "source": "NY Fed",
       "source_url": "https://markets.newyorkfed.org/",
       "status": "актуально"
@@ -30,7 +30,7 @@
       "value": "5.07",
       "unit": "%",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:14:49.996796Z",
+      "checked_at": "2026-12-30T03:23:32.961477Z",
       "source": "Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
       "status": "актуально"
@@ -41,7 +41,7 @@
       "value": "4.85",
       "unit": "%",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:14:49.996796Z",
+      "checked_at": "2026-12-30T03:23:32.961477Z",
       "source": "Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
       "status": "актуально"
@@ -52,7 +52,7 @@
       "value": "0.22",
       "unit": "п.п.",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:14:51.215141Z",
+      "checked_at": "2026-12-30T03:23:34.177210Z",
       "source": "Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
       "status": "актуально"
@@ -63,7 +63,7 @@
       "value": "2.89",
       "unit": "%",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:14:50.313620Z",
+      "checked_at": "2026-12-30T03:23:33.080950Z",
       "source": "Treasury",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
       "status": "актуально"
@@ -74,7 +74,7 @@
       "value": 3.73,
       "unit": "% г/г",
       "as_of": "2026-11-01",
-      "checked_at": "2026-12-30T03:14:49.198175Z",
+      "checked_at": "2026-12-30T03:23:32.577493Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -85,7 +85,7 @@
       "value": 2.93,
       "unit": "% г/г",
       "as_of": "2026-11-01",
-      "checked_at": "2026-12-30T03:14:49.198175Z",
+      "checked_at": "2026-12-30T03:23:32.577493Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -96,7 +96,7 @@
       "value": "4.0",
       "unit": "%",
       "as_of": "2026-11",
-      "checked_at": "2026-12-30T03:14:49.198175Z",
+      "checked_at": "2026-12-30T03:23:32.577493Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -107,7 +107,7 @@
       "value": "159209",
       "unit": "тыс. человек",
       "as_of": "2026-11",
-      "checked_at": "2026-12-30T03:14:49.198175Z",
+      "checked_at": "2026-12-30T03:23:32.577493Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -118,7 +118,7 @@
       "value": "-0.2358",
       "unit": "индекс",
       "as_of": "2026-12-18",
-      "checked_at": "2026-12-30T03:15:07.830498Z",
+      "checked_at": "2026-12-30T03:23:54.470031Z",
       "source": "Federal Reserve Bank of St. Louis",
       "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
       "status": "актуально"
@@ -129,7 +129,7 @@
       "value": "4.3",
       "unit": "% годовых",
       "as_of": "2026-07-01",
-      "checked_at": "2026-12-30T03:15:11.596024Z",
+      "checked_at": "2026-12-30T03:23:58.186047Z",
       "source": "BEA",
       "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
       "status": "актуально"
@@ -140,7 +140,7 @@
       "value": "125.3748",
       "unit": "индекс",
       "as_of": "2026-12-24",
-      "checked_at": "2026-12-30T03:15:12.505301Z",
+      "checked_at": "2026-12-30T03:23:59.040734Z",
       "source": "Federal Reserve",
       "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
       "status": "актуально"
@@ -151,7 +151,7 @@
       "value": "3006153",
       "unit": "млн USD",
       "as_of": "2026-12-23",
-      "checked_at": "2026-12-30T03:15:24.380754Z",
+      "checked_at": "2026-12-30T03:24:34.741969Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -162,7 +162,7 @@
       "value": "225",
       "unit": "млн USD",
       "as_of": "2026-12-23",
-      "checked_at": "2026-12-30T03:15:24.380754Z",
+      "checked_at": "2026-12-30T03:24:34.741969Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -173,7 +173,7 @@
       "value": "319755",
       "unit": "млн USD",
       "as_of": "2026-12-23",
-      "checked_at": "2026-12-30T03:15:24.380754Z",
+      "checked_at": "2026-12-30T03:24:34.741969Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -184,7 +184,7 @@
       "value": "6758063",
       "unit": "млн USD",
       "as_of": "2026-12-23",
-      "checked_at": "2026-12-30T03:15:24.380754Z",
+      "checked_at": "2026-12-30T03:24:34.741969Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -196,7 +196,7 @@
       "value_type": "text",
       "unit": "%",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:15:09.643139Z",
+      "checked_at": "2026-12-30T03:23:56.420328Z",
       "source": "Federal Reserve",
       "source_url": "https://fred.stlouisfed.org/series/DFEDTARL",
       "status": "актуально"
@@ -208,7 +208,7 @@
       "value_type": "text",
       "unit": "",
       "as_of": "2026-12-10",
-      "checked_at": "2026-12-30T03:15:09.643139Z",
+      "checked_at": "2026-12-30T03:23:56.420328Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
       "status": "актуально"
@@ -221,7 +221,7 @@
       "status": "актуально",
       "source": "Federal Reserve",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:15:10.714605Z",
+      "checked_at": "2026-12-30T03:23:57.277433Z",
       "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
@@ -232,7 +232,7 @@
       "status": "актуально",
       "source": "Federal Reserve",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:15:10.714605Z",
+      "checked_at": "2026-12-30T03:23:57.277433Z",
       "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
@@ -243,7 +243,7 @@
       "status": "актуально",
       "source": "Federal Reserve",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:15:10.714605Z",
+      "checked_at": "2026-12-30T03:23:57.277433Z",
       "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
@@ -254,7 +254,7 @@
       "status": "актуально",
       "source": "Federal Reserve",
       "as_of": "2026-12-29",
-      "checked_at": "2026-12-30T03:15:10.714605Z",
+      "checked_at": "2026-12-30T03:23:57.277433Z",
       "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
@@ -265,7 +265,7 @@
       "status": "актуально",
       "source": "BEA через FRED",
       "as_of": "2026-11-01",
-      "checked_at": "2026-12-30T03:15:25.643031+00:00",
+      "checked_at": "2026-12-30T03:24:36.914263+00:00",
       "source_url": "https://fred.stlouisfed.org/series/PCEPI"
     },
     {
@@ -275,7 +275,7 @@
       "value_type": "text",
       "unit": "",
       "as_of": "2026-12-30",
-      "checked_at": "2026-12-30T03:15:25.657493+00:00",
+      "checked_at": "2026-12-30T03:24:36.927056+00:00",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "предварительно"
@@ -286,49 +286,49 @@
       "source": "Federal Reserve",
       "metrics": 13,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T03:15:25.657493+00:00",
+      "latest_checked_at": "2026-12-30T03:24:36.927056+00:00",
       "status": "актуально"
     },
     {
       "source": "NY Fed",
       "metrics": 1,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T03:14:50.623940Z",
+      "latest_checked_at": "2026-12-30T03:23:33.502175Z",
       "status": "актуально"
     },
     {
       "source": "Treasury",
       "metrics": 4,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T03:14:51.215141Z",
+      "latest_checked_at": "2026-12-30T03:23:34.177210Z",
       "status": "актуально"
     },
     {
       "source": "BLS",
       "metrics": 4,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T03:14:49.198175Z",
+      "latest_checked_at": "2026-12-30T03:23:32.577493Z",
       "status": "актуально"
     },
     {
       "source": "Federal Reserve Bank of St. Louis",
       "metrics": 1,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T03:15:07.830498Z",
+      "latest_checked_at": "2026-12-30T03:23:54.470031Z",
       "status": "актуально"
     },
     {
       "source": "BEA",
       "metrics": 1,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T03:15:11.596024Z",
+      "latest_checked_at": "2026-12-30T03:23:58.186047Z",
       "status": "актуально"
     },
     {
       "source": "BEA через FRED",
       "metrics": 1,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T03:15:25.643031+00:00",
+      "latest_checked_at": "2026-12-30T03:24:36.914263+00:00",
       "status": "актуально"
     }
   ],
@@ -674,5 +674,194 @@
         "повышение": 1
       }
     }
+  },
+  "fx_reference": {
+    "source": "European Central Bank",
+    "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "method": "EURUSD direct; GBPUSD=EURUSD/EURGBP; USDJPY=EURJPY/EURUSD",
+    "observations": [
+      {
+        "date": "2026-11-17",
+        "EURUSD": 1.0989,
+        "GBPUSD": 1.3191285,
+        "USDJPY": 159.2956593
+      },
+      {
+        "date": "2026-11-18",
+        "EURUSD": 1.0968,
+        "GBPUSD": 1.31684476,
+        "USDJPY": 159.4183078
+      },
+      {
+        "date": "2026-11-19",
+        "EURUSD": 1.0992,
+        "GBPUSD": 1.31513143,
+        "USDJPY": 159.97088792
+      },
+      {
+        "date": "2026-11-20",
+        "EURUSD": 1.099,
+        "GBPUSD": 1.31247388,
+        "USDJPY": 158.64422202
+      },
+      {
+        "date": "2026-11-23",
+        "EURUSD": 1.0939,
+        "GBPUSD": 1.30735124,
+        "USDJPY": 159.07304141
+      },
+      {
+        "date": "2026-11-24",
+        "EURUSD": 1.0963,
+        "GBPUSD": 1.30979689,
+        "USDJPY": 159.07142206
+      },
+      {
+        "date": "2026-11-25",
+        "EURUSD": 1.0935,
+        "GBPUSD": 1.30598352,
+        "USDJPY": 159.32327389
+      },
+      {
+        "date": "2026-11-26",
+        "EURUSD": 1.0975,
+        "GBPUSD": 1.31036953,
+        "USDJPY": 159.261959
+      },
+      {
+        "date": "2026-11-27",
+        "EURUSD": 1.0957,
+        "GBPUSD": 1.31215271,
+        "USDJPY": 159.5418454
+      },
+      {
+        "date": "2026-11-30",
+        "EURUSD": 1.0894,
+        "GBPUSD": 1.30482693,
+        "USDJPY": 159.63833303
+      },
+      {
+        "date": "2026-12-01",
+        "EURUSD": 1.0907,
+        "GBPUSD": 1.30555522,
+        "USDJPY": 159.86980838
+      },
+      {
+        "date": "2026-12-02",
+        "EURUSD": 1.0856,
+        "GBPUSD": 1.30191281,
+        "USDJPY": 161.3577745
+      },
+      {
+        "date": "2026-12-03",
+        "EURUSD": 1.0827,
+        "GBPUSD": 1.29820144,
+        "USDJPY": 160.34912718
+      },
+      {
+        "date": "2026-12-04",
+        "EURUSD": 1.0801,
+        "GBPUSD": 1.29488209,
+        "USDJPY": 161.04990279
+      },
+      {
+        "date": "2026-12-07",
+        "EURUSD": 1.0865,
+        "GBPUSD": 1.29855384,
+        "USDJPY": 160.43258168
+      },
+      {
+        "date": "2026-12-08",
+        "EURUSD": 1.0846,
+        "GBPUSD": 1.29907773,
+        "USDJPY": 160.65830721
+      },
+      {
+        "date": "2026-12-09",
+        "EURUSD": 1.088,
+        "GBPUSD": 1.3047128,
+        "USDJPY": 161.19485294
+      },
+      {
+        "date": "2026-12-10",
+        "EURUSD": 1.0855,
+        "GBPUSD": 1.3012779,
+        "USDJPY": 161.19760479
+      },
+      {
+        "date": "2026-12-11",
+        "EURUSD": 1.082,
+        "GBPUSD": 1.29573079,
+        "USDJPY": 161.20147874
+      },
+      {
+        "date": "2026-12-14",
+        "EURUSD": 1.0754,
+        "GBPUSD": 1.28731835,
+        "USDJPY": 161.86535243
+      },
+      {
+        "date": "2026-12-15",
+        "EURUSD": 1.0733,
+        "GBPUSD": 1.28254765,
+        "USDJPY": 162.04229945
+      },
+      {
+        "date": "2026-12-16",
+        "EURUSD": 1.0704,
+        "GBPUSD": 1.27603266,
+        "USDJPY": 162.0142003
+      },
+      {
+        "date": "2026-12-17",
+        "EURUSD": 1.0711,
+        "GBPUSD": 1.27743059,
+        "USDJPY": 161.18943143
+      },
+      {
+        "date": "2026-12-18",
+        "EURUSD": 1.0704,
+        "GBPUSD": 1.27964805,
+        "USDJPY": 161.50037369
+      },
+      {
+        "date": "2026-12-21",
+        "EURUSD": 1.0707,
+        "GBPUSD": 1.27855463,
+        "USDJPY": 161.62323713
+      },
+      {
+        "date": "2026-12-22",
+        "EURUSD": 1.069,
+        "GBPUSD": 1.27857049,
+        "USDJPY": 161.68381665
+      },
+      {
+        "date": "2026-12-23",
+        "EURUSD": 1.0678,
+        "GBPUSD": 1.27620414,
+        "USDJPY": 161.76250234
+      },
+      {
+        "date": "2026-12-24",
+        "EURUSD": 1.0695,
+        "GBPUSD": 1.27750305,
+        "USDJPY": 161.9541842
+      },
+      {
+        "date": "2026-12-28",
+        "EURUSD": 1.0677,
+        "GBPUSD": 1.27810098,
+        "USDJPY": 162.57375667
+      },
+      {
+        "date": "2026-12-29",
+        "EURUSD": 1.0662,
+        "GBPUSD": 1.27818738,
+        "USDJPY": 162.79309698
+      }
+    ],
+    "usage": "reference_only",
+    "collected_at": "2026-12-30T03:24:36.835733+00:00"
   }
 }
