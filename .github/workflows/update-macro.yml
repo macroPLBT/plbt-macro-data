@@ -19,6 +19,8 @@ on:
       - tools/central_bank_schedule.py
       - tools/collect_eurostat_ea.py
       - tools/ecb_policy_factors.py
+      - tools/policy_histories.py
+      - tools/policy_fx_factors.py
       - tools/collect_japan_labour.py
       - tools/collect_japan_cpi.py
       - tools/collect_japan_gdp.py

@@ -14,6 +14,8 @@ from typing import Any
 
 from tools.chair_history import link_speeches
 from tools.central_bank_schedule import upcoming
+from tools.policy_histories import attach_histories
+from tools.policy_fx_factors import policy_fx_factors
 from tools.boj_policy_factors import policy_factors as boj_policy_factors
 from tools.boe_policy_factors import policy_factors as boe_policy_factors
 from tools.ecb_policy_factors import policy_factors as ecb_policy_factors
@@ -626,6 +628,9 @@ def build(db_path: Path) -> dict[str, Any]:
     policy_factors.extend(boe_policy_factors(_ons_uk(), _bis_rates(), datetime.now(UTC).date()))
     policy_factors.extend(boj_policy_factors(_japan_gdp(), datetime.now(UTC).date(),
                                              _japan_cpi(), _japan_labour()))
+    policy_factors.extend(policy_fx_factors(_fx_reference(), datetime.now(UTC).date()))
+    policy_factors = attach_histories(policy_factors, _eurostat_ea(), _ons_uk(),
+                                     _japan_cpi(), _japan_labour(), _japan_gdp())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
         source = metric.get("source")
