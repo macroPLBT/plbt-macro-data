@@ -11,7 +11,12 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from tools.macro_regimes import growth_inflation_regime, liquidity_regime, rate_cycle
+from tools.macro_regimes import (
+    financial_stress_regime,
+    growth_inflation_regime,
+    liquidity_regime,
+    rate_cycle,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
@@ -499,6 +504,8 @@ def build(db_path: Path) -> dict[str, Any]:
                                            _fred_history(connection, "PCEPI"))
         regimes["liquidity"] = liquidity_regime(_reserve_history(connection))
         regimes["rates"] = rate_cycle(_fred_history(connection, "DFEDTARU"))
+        regimes["risk"] = financial_stress_regime(_fred_history(connection, "STLFSI4"),
+                                                 _fred_history(connection, "DTWEXBGS"))
     metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:

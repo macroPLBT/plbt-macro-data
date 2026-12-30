@@ -93,3 +93,33 @@ def rate_cycle(target: list[tuple[str, float]]) -> dict | None:
     return {"as_of": day.isoformat(), "from": prior[0].isoformat(), "change_bp": delta,
             "state": direction,
             "source_url": "https://fred.stlouisfed.org/series/DFEDTARU"}
+
+
+def financial_stress_regime(stress: list[tuple[str, float]],
+                            dollar: list[tuple[str, float]]) -> dict | None:
+    """Weekly stress classification with a separately reported, date-aligned dollar change."""
+    rows = sorted((date.fromisoformat(d), v) for d, v in stress)
+    state = pending = None
+    count = 0
+    latest = None
+    previous_day = None
+    for day, value in rows:
+        if previous_day and not 5 <= (day - previous_day).days <= 9:
+            state = pending = None
+            count = 0
+        state, pending, count = _advance(state, pending, count, value, -0.15, 0.15)
+        latest = {"as_of": day.isoformat(), "index": round(value, 3), "state": state}
+        previous_day = day
+    if latest is None:
+        return None
+    day = date.fromisoformat(latest["as_of"])
+    dollars = sorted((date.fromisoformat(d), v) for d, v in dollar if v > 0)
+    end = next((r for r in reversed(dollars) if r[0] <= day), None)
+    start = next((r for r in reversed(dollars) if r[0] <= day - timedelta(days=28)), None)
+    if (end and start and (day - end[0]).days <= 7
+            and (day - timedelta(days=28) - start[0]).days <= 7):
+        latest["dollar_change_pct"] = round((end[1] / start[1] - 1) * 100, 2)
+        latest["dollar_from"] = start[0].isoformat()
+        latest["dollar_as_of"] = end[0].isoformat()
+    return {**latest, "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
+            "dollar_url": "https://fred.stlouisfed.org/series/DTWEXBGS"}
