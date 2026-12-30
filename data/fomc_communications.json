@@ -1,0 +1,50 @@
+{
+  "verified_on": "2026-12-30",
+  "verification": "curated",
+  "chair": {
+    "name": "Kevin Warsh",
+    "since": "2026-05-22",
+    "term_end": "2030-05-21",
+    "source": "https://www.federalreserve.gov/aboutthefed/bios/board/warsh.htm",
+    "speeches": [
+      {
+        "date": "2026-12-09",
+        "title": "Пресс-конференция после заседания FOMC",
+        "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf"
+      },
+      {
+        "date": "2026-10-28",
+        "title": "Пресс-конференция после заседания FOMC",
+        "source": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf"
+      }
+    ]
+  },
+  "statements": [
+    {
+      "date": "2026-10-28",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "decision": "Диапазон сохранён",
+      "vote_for": 10,
+      "vote_against": 2,
+      "topics": {
+        "activity": "Сильный рост активности",
+        "labor": "Занятость растёт в соответствии с рабочей силой",
+        "inflation": "Инфляция повышенная",
+        "guidance": "Комитет ждёт дополнительных данных для выбора политики"
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "decision": "Диапазон повышен на 25 б.п.",
+      "vote_for": 12,
+      "vote_against": 0,
+      "topics": {
+        "activity": "Сильный рост активности",
+        "labor": "Занятость растёт в соответствии с рабочей силой",
+        "inflation": "Инфляция повышенная",
+        "guidance": "Повышение ставки поддерживает возврат инфляции к цели"
+      }
+    }
+  ]
+}

@@ -387,6 +387,29 @@ def _fed_policy_factors(db: sqlite3.Connection, metrics: list[dict[str, Any]]) -
     return factors
 
 
+def _fomc_communications() -> dict[str, Any] | None:
+    path = ROOT / "data" / "fomc_communications.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    statements = sorted(data.get("statements", []), key=lambda s: s["date"])
+    if len(statements) < 2:
+        return None
+    previous, current = statements[-2:]
+    labels = {"activity": "Экономическая активность", "labor": "Рынок труда",
+              "inflation": "Инфляция", "guidance": "Указания по политике"}
+    comparison = []
+    for key, label in labels.items():
+        before = previous.get("topics", {}).get(key)
+        after = current.get("topics", {}).get(key)
+        if before and after:
+            comparison.append({"topic": label, "previous": before, "current": after,
+                               "changed": before != after})
+    return {"verified_on": data.get("verified_on"), "verification": "curated",
+            "chair": data.get("chair"), "previous": previous, "current": current,
+            "comparison": comparison}
+
+
 def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:
     schedule_path = ROOT / "data" / "fomc_schedule.json"
     missing = {
@@ -472,7 +495,7 @@ def build(db_path: Path) -> dict[str, Any]:
         entry["status"] = "устарело" if entry["stale"] else "актуально"
     return {"schema_version": 1, "generated_at": datetime.now(UTC).isoformat(),
             "metrics": metrics, "sources": list(source_health.values()),
-            "policy_factors": policy_factors}
+            "policy_factors": policy_factors, "fomc_communications": _fomc_communications()}
 
 
 def main() -> None:

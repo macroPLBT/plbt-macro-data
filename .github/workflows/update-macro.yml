@@ -7,6 +7,7 @@ on:
       - config.yaml
       - tools/export_macro.py
       - tools/check_macro_quality.py
+      - data/fomc_communications.json
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
