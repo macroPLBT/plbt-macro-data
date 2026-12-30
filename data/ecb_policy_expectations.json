@@ -1,0 +1,133 @@
+{
+  "published_on": "2026-12-18",
+  "source_url": "https://www.ecb.europa.eu/stats/ecb_surveys/sma/shared/pdf/ecb.smar261218_december.pdf?06ae16494897f1cb2a4782951788a7fb",
+  "points": [
+    {
+      "period": "Dec-2026",
+      "p25": 2.75,
+      "median": 2.75,
+      "p75": 2.75,
+      "responses": 72
+    },
+    {
+      "period": "Feb-2027",
+      "p25": 2.75,
+      "median": 2.75,
+      "p75": 2.75,
+      "responses": 72
+    },
+    {
+      "period": "Mar-2027",
+      "p25": 2.75,
+      "median": 3.0,
+      "p75": 3.0,
+      "responses": 72
+    },
+    {
+      "period": "Apr-2027",
+      "p25": 2.75,
+      "median": 3.0,
+      "p75": 3.0,
+      "responses": 72
+    },
+    {
+      "period": "Jun-2027",
+      "p25": 2.75,
+      "median": 3.0,
+      "p75": 3.0,
+      "responses": 72
+    },
+    {
+      "period": "Jul-2027",
+      "p25": 2.75,
+      "median": 3.0,
+      "p75": 3.0,
+      "responses": 72
+    },
+    {
+      "period": "Sep-2027",
+      "p25": 2.75,
+      "median": 2.88,
+      "p75": 3.0,
+      "responses": 72
+    },
+    {
+      "period": "Oct-2027",
+      "p25": 2.75,
+      "median": 2.88,
+      "p75": 3.0,
+      "responses": 72
+    },
+    {
+      "period": "2027Q4",
+      "p25": 2.5,
+      "median": 2.75,
+      "p75": 3.0,
+      "responses": 72
+    },
+    {
+      "period": "2028Q1",
+      "p25": 2.5,
+      "median": 2.75,
+      "p75": 2.75,
+      "responses": 72
+    },
+    {
+      "period": "2028Q2",
+      "p25": 2.25,
+      "median": 2.5,
+      "p75": 2.75,
+      "responses": 72
+    },
+    {
+      "period": "2028Q3",
+      "p25": 2.25,
+      "median": 2.5,
+      "p75": 2.5,
+      "responses": 71
+    },
+    {
+      "period": "2028Q4",
+      "p25": 2.25,
+      "median": 2.25,
+      "p75": 2.5,
+      "responses": 71
+    },
+    {
+      "period": "2029Q1",
+      "p25": 2.0,
+      "median": 2.25,
+      "p75": 2.5,
+      "responses": 68
+    },
+    {
+      "period": "2029Q2",
+      "p25": 2.0,
+      "median": 2.25,
+      "p75": 2.5,
+      "responses": 68
+    },
+    {
+      "period": "2029Q3",
+      "p25": 2.0,
+      "median": 2.25,
+      "p75": 2.5,
+      "responses": 68
+    },
+    {
+      "period": "2029Q4",
+      "p25": 2.0,
+      "median": 2.25,
+      "p75": 2.5,
+      "responses": 68
+    },
+    {
+      "period": "long run",
+      "p25": 2.0,
+      "median": 2.25,
+      "p75": 2.5,
+      "responses": 70
+    }
+  ],
+  "collected_at": "2026-12-30T05:59:42.202537+00:00"
+}

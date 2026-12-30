@@ -11,6 +11,9 @@ on:
       - tools/collect_fomc_survey.py
       - tools/collect_boe_expectations.py
       - data/boe_policy_expectations.json
+      - tools/collect_ecb_expectations.py
+      - data/ecb_policy_expectations.json
+      - requirements.txt
       - tools/collect_fomc_sep.py
       - tools/collect_fomc_minutes.py
       - tools/collect_fomc_statements.py
@@ -78,6 +81,11 @@ jobs:
         run: |
           if ! python -m tools.collect_boe_expectations data/boe_policy_expectations.json; then
             echo "::warning::BoE survey unavailable; retaining the previous released survey."
+          fi
+      - name: Collect the public ECB monetary analysts survey
+        run: |
+          if ! python -m tools.collect_ecb_expectations data/ecb_policy_expectations.json; then
+            echo "::warning::ECB survey unavailable; retaining the previous released survey."
           fi
       - name: Collect FOMC economic projections
         run: |
@@ -149,7 +157,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/japan_labour.json requirements.txt data/japan_cpi.json data/japan_gdp.json data/fomc_survey.json data/boe_policy_expectations.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json data/central_bank_policy.json
+          git add macro.json data/japan_labour.json requirements.txt data/japan_cpi.json data/japan_gdp.json data/fomc_survey.json data/boe_policy_expectations.json data/ecb_policy_expectations.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json data/central_bank_policy.json
           git commit -m "Update macro data snapshot"
           git push
 

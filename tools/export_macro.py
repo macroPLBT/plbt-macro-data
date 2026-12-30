@@ -506,7 +506,44 @@ def _central_bank_policy() -> dict | None:
             boe["expectation_source"] = survey["source_url"]
             boe["trajectory"] = f"Медианный опросный путь: {path_text}. Это не решение MPC."
             boe["trajectory_source"] = survey["source_url"]
+    ecb_survey_path = ROOT / "data" / "ecb_policy_expectations.json"
+    schedule_path = ROOT / "data" / "central_bank_schedule.json"
+    if ecb_survey_path.exists() and schedule_path.exists():
+        survey = json.loads(ecb_survey_path.read_text(encoding="utf-8"))
+        schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
+        today = datetime.now(UTC).date()
+        meeting = next((entry for entry in upcoming(schedule, today)
+                        if entry.get("bank") == "ECB" and entry.get("date")), None)
+        ecb = next((bank for bank in policy["banks"] if bank.get("id") == "ECB"), None)
+        if meeting and ecb:
+            target_month = meeting["date"][:7]
+            future = [point for point in survey.get("points", [])
+                      if re.fullmatch(r"[A-Za-z]{3}-\d{4}", point["period"])
+                      and _ecb_period_month(point["period"]) >= target_month]
+            first = next((point for point in future
+                          if _ecb_period_month(point["period"]) == target_month), None)
+            if first:
+                path_text = ", ".join(f"{point['period']}: {point['median']:g}%"
+                                       for point in future[:4])
+                ecb["expectation_as_of"] = survey.get("published_on")
+                ecb["expectation"] = (
+                    f"Опрос SMA: медиана депозитной ставки после заседания {meeting['date']} "
+                    f"{first['median']:g}% (p25–p75 {first['p25']:g}–{first['p75']:g}%, "
+                    f"ответов {first['responses']})."
+                )
+                ecb["expectation_source"] = survey["source_url"]
+                ecb["trajectory"] = f"Медианный опросный путь: {path_text}. Это не решение ЕЦБ."
+                ecb["trajectory_source"] = survey["source_url"]
     return policy
+
+
+def _ecb_period_month(period: str) -> str:
+    month_names = {name: index for index, name in enumerate(
+        ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
+        start=1,
+    )}
+    month, year = period.split("-")
+    return f"{int(year):04d}-{month_names[month]:02d}"
 
 
 def _eurostat_ea() -> dict | None:
