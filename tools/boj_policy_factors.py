@@ -5,7 +5,7 @@ from tools.ecb_policy_factors import period_end
 
 
 def policy_factors(gdp: dict | None, today: date, cpi: dict | None = None,
-                   labour: dict | None = None) -> list[dict]:
+                   labour: dict | None = None, bis: dict | None = None) -> list[dict]:
     result = []
     if cpi and cpi.get("area") == "JP" and cpi.get("points"):
         point = cpi["points"][-1]
@@ -45,6 +45,27 @@ def policy_factors(gdp: dict | None, today: date, cpi: dict | None = None,
                        "уровень безработицы. Порог изменения 0,2 п.п. условный.",
                        "as_of": point["period"], "source": "Statistics Bureau Japan",
                        "source_url": labour["source"]})
+    rate = (bis or {}).get("rates", {}).get("JP")
+    inflation = (cpi or {}).get("points", [])
+    if rate and inflation:
+        point = inflation[-1]
+        gap = round(float(rate["value"]) - float(point["value"]), 2)
+        result.append({
+            "id": "boj_real_proxy",
+            "label": "Банк Японии · реальная ставка, приближение",
+            "value": f"{gap:+g} п.п.",
+            "tilt": "не оценён",
+            "explanation": (f"Ставка BoJ {rate['value']:g}% ({rate['observed_on']}) минус "
+                            f"CPI {point['value']:g}% г/г ({point['period']}). "
+                            "Ожидания инфляции не учтены, это не прогноз."),
+            "as_of": point["period"],
+            "source": "Statistics Bureau Japan / BIS",
+            "source_url": cpi["source"],
+            "sources": [
+                {"label": "CPI · Statistics Bureau Japan", "url": cpi["source"]},
+                {"label": "Ставка · BIS", "url": bis.get("source", "https://data.bis.org/topics/CBPOL")},
+            ],
+        })
     if not gdp or gdp.get("area") != "JP" or not gdp.get("points"):
         return result
     point = gdp["points"][-1]

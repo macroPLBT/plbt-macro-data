@@ -627,7 +627,7 @@ def build(db_path: Path) -> dict[str, Any]:
     policy_factors.extend(ecb_policy_factors(_eurostat_ea(), _ecb_rates(), datetime.now(UTC).date()))
     policy_factors.extend(boe_policy_factors(_ons_uk(), _bis_rates(), datetime.now(UTC).date()))
     policy_factors.extend(boj_policy_factors(_japan_gdp(), datetime.now(UTC).date(),
-                                             _japan_cpi(), _japan_labour()))
+                                             _japan_cpi(), _japan_labour(), _bis_rates()))
     policy_factors.extend(policy_fx_factors(_fx_reference(), datetime.now(UTC).date()))
     policy_factors = attach_histories(policy_factors, _eurostat_ea(), _ons_uk(),
                                      _japan_cpi(), _japan_labour(), _japan_gdp())
