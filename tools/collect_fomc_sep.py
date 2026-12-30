@@ -51,6 +51,44 @@ class FirstTable(HTMLParser):
                 self.finished = True
 
 
+
+class AllTables(HTMLParser):
+    """Collect HTML tables without interpreting prose or chart captions."""
+    def __init__(self) -> None:
+        super().__init__()
+        self.depth = 0
+        self.tables: list[list[list[str]]] = []
+        self.rows: list[list[str]] = []
+        self.row: list[str] | None = None
+        self.cell: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag == "table":
+            self.depth += 1
+            if self.depth == 1:
+                self.rows = []
+        elif self.depth == 1 and tag == "tr":
+            self.row = []
+        elif self.depth == 1 and tag in ("td", "th"):
+            self.cell = []
+
+    def handle_data(self, data: str) -> None:
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.depth == 1 and tag in ("td", "th") and self.cell is not None:
+            if self.row is not None:
+                self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        elif self.depth == 1 and tag == "tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
+        elif tag == "table" and self.depth:
+            self.depth -= 1
+            if self.depth == 0:
+                self.tables.append(self.rows)
+
 def projection_dates(page: str, today: date) -> list[date]:
     dates = set()
     for token in re.findall(PATTERN, page):
@@ -61,6 +99,37 @@ def projection_dates(page: str, today: date) -> list[date]:
         if day <= today:
             dates.add(day)
     return sorted(dates)
+
+
+def parse_rate_dot_distribution(page: str) -> dict[str, list[dict]]:
+    parser = AllTables()
+    parser.feed(page)
+    for table in parser.tables:
+        if len(table) < 3 or not table[0] or table[0][0].lower() != "percent range":
+            continue
+        years = table[0][1:]
+        if len(years) < 4 or years[:4] != ["2026", "2027", "2028", "2029"]:
+            continue
+        rows = [row for row in table[2:] if row and re.fullmatch(
+            r"\s*\d+\.\d{2}\s*[-–]\s*\d+\.\d{2}\s*", row[0]
+        )]
+        if not rows:
+            continue
+        result = {year: [] for year in years}
+        for row in rows:
+            match = re.fullmatch(r"\s*(\d+\.\d{2})\s*[-–]\s*(\d+\.\d{2})\s*", row[0])
+            if not match:
+                continue
+            low, high = map(float, match.groups())
+            for i, year in enumerate(years):
+                previous_count = int(row[1 + i * 2] or 0)
+                current_count = int(row[2 + i * 2] or 0)
+                result[year].append({"low": low, "high": high,
+                                     "previous_count": previous_count,
+                                     "current_count": current_count})
+        if all(sum(bin_row["current_count"] for bin_row in result[year]) > 0 for year in years[:4]):
+            return result
+    raise ValueError("Federal funds rate dot distribution table not found")
 
 
 def parse_projections(page: str, current: date, previous: date) -> dict:
@@ -123,7 +192,8 @@ def parse_projections(page: str, current: date, previous: date) -> dict:
         raise ValueError("Missing federal funds rate projection")
     return {"previous_date": previous.isoformat(), "current_date": current.isoformat(),
             "source": BASE + "/monetarypolicy/fomcprojtabl" + current.strftime("%Y%m%d") + ".htm",
-            "years": variables["rate"], "variables": variables, "distribution": distribution}
+            "years": variables["rate"], "variables": variables, "distribution": distribution,
+            "dot_distribution": parse_rate_dot_distribution(page)}
 
 
 def fetch(url: str) -> str:
