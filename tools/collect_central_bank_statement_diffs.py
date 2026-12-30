@@ -228,12 +228,32 @@ def collect_boe() -> list[dict]:
     return sorted(statements, key=lambda row: row["date"])
 
 
+def boj_action_signals(statements: list[dict]) -> list[dict]:
+    """Return the latest pair with rate-direction labels for both decisions when known."""
+    ordered = sorted((dict(row) for row in statements), key=lambda row: row["date"])
+    if len(ordered) < 2:
+        raise ValueError("BoJ archive has fewer than two released policy decisions")
+    if ordered[-2].get("rate_pct") is None or ordered[-1].get("rate_pct") is None:
+        raise ValueError("BoJ rate is missing from one of the latest two decision PDFs")
+    first_comparable = max(1, len(ordered) - 2)
+    for index in range(first_comparable, len(ordered)):
+        previous_rate = ordered[index - 1].get("rate_pct")
+        current_rate = ordered[index].get("rate_pct")
+        if previous_rate is None or current_rate is None:
+            continue
+        action = "raise" if current_rate > previous_rate else "lower" if current_rate < previous_rate else "hold"
+        signals = ordered[index].setdefault("signals", [])
+        ordered[index]["signals"] = [signal for signal in signals if signal not in {"raise", "hold", "lower"}]
+        ordered[index]["signals"].insert(0, action)
+    return ordered[-2:]
+
+
 def collect_boj(today: date | None = None) -> list[dict]:
     today = today or datetime.now(UTC).date()
     html = fetch_bytes(BOJ_YEAR.format(year=today.year)).decode("utf-8", errors="replace")
     urls = boj_statement_urls(html, today.year)
     statements = []
-    for url in urls:
+    for url in urls[:3]:
         text = boj_text(fetch_bytes(url))
         date_match = re.search(r"\b([A-Z][a-z]+ \d{1,2}, \d{4})\b", text)
         if not date_match:
@@ -247,17 +267,9 @@ def collect_boj(today: date | None = None) -> list[dict]:
         rate = float(rate_match[1]) if rate_match else None
         statements.append({"date": when.isoformat(), "source": url, "rate_pct": rate,
                            "signals": detect_signals(text)})
-        if len(statements) == 2:
+        if len(statements) == 3:
             break
-    statements = sorted(statements, key=lambda row: row["date"])
-    if len(statements) < 2:
-        raise ValueError("BoJ archive has fewer than two released policy decisions")
-    if statements[-2]["rate_pct"] is None or statements[-1]["rate_pct"] is None:
-        raise ValueError("BoJ rate is missing from one of the latest two decision PDFs")
-    previous_rate, current_rate = statements[-2]["rate_pct"], statements[-1]["rate_pct"]
-    action = "raise" if current_rate > previous_rate else "lower" if current_rate < previous_rate else "hold"
-    statements[-1]["signals"].insert(0, action)
-    return statements
+    return boj_action_signals(statements)
 
 
 def main() -> None:

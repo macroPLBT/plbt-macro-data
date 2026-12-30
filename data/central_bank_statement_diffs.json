@@ -162,7 +162,9 @@
         "current_date": "2026-12-18",
         "previous_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
         "current_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
-        "previous_signals": [],
+        "previous_signals": [
+          "hold"
+        ],
         "current_signals": [
           "raise",
           "activity_resilient"
@@ -171,7 +173,9 @@
           "raise",
           "activity_resilient"
         ],
-        "removed_signals": [],
+        "removed_signals": [
+          "hold"
+        ],
         "method": "automatic_phrase_dictionary"
       }
     }
