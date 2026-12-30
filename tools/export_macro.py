@@ -447,8 +447,12 @@ def _fomc_communications() -> dict[str, Any] | None:
         minutes["summary"] = curated_minutes.get("summary", [])
     signals_path = ROOT / "data" / "fomc_statement_signals.json"
     signals = json.loads(signals_path.read_text(encoding="utf-8")) if signals_path.exists() else None
+    verified = _verified_chair()
+    chair = data.get("chair") or {}
+    if verified:
+        chair = {**(chair if chair.get("name") == verified.get("name") else {}), **verified}
     return {"verified_on": data.get("verified_on"), "verification": "curated",
-            "chair": data.get("chair"), "previous": previous, "current": current,
+            "chair": chair, "previous": previous, "current": current,
             "comparison": comparison, "minutes": minutes or curated_minutes,
             "sep_comparison": sep or data.get("sep_comparison"), "excerpt_diff": excerpt_diff,
             "statement_signals": signals}
@@ -487,7 +491,15 @@ def _chair_history() -> dict | None:
     if not path.exists():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
+    chair = _verified_chair()
+    if not chair or data.get("chair_name") != chair.get("name"):
+        return None
     return {"verified_on": data["verified_on"], **link_speeches(data["speeches"], data["decisions"])}
+
+
+def _verified_chair() -> dict | None:
+    path = ROOT / "data" / "fed_chair.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
 def _fx_reference() -> dict | None:

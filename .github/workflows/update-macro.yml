@@ -15,6 +15,8 @@ on:
       - tools/collect_ecb_rates.py
       - tools/collect_bis_rates.py
       - tools/policy_rate_comparison.py
+      - tools/collect_fed_chair.py
+      - data/chair_speech_history.json
       - tools/collect_ecb_fx.py
       - tools/chair_history.py
       - data/chair_speech_history.json
@@ -82,6 +84,11 @@ jobs:
           if ! python -m tools.collect_bis_rates data/bis_rates.json; then
             echo "::warning::BIS rates unavailable; retaining previous rates."
           fi
+      - name: Verify the Fed chair
+        run: |
+          if ! python -m tools.collect_fed_chair data/fed_chair.json; then
+            echo "::warning::Fed directory unavailable; retaining previous verification."
+          fi
       - name: Collect ECB reference exchange rates
         run: |
           if ! python -m tools.collect_ecb_fx data/fx_reference.json; then
@@ -97,7 +104,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json
+          git add macro.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json
           git commit -m "Update macro data snapshot"
           git push
 
