@@ -1,0 +1,18 @@
+{
+  "source": "https://data.bis.org/topics/CBPOL",
+  "rates": {
+    "GB": {
+      "observed_on": "2026-12-18",
+      "value": 4.0,
+      "last_change": "2026-11-05",
+      "national_source": "Bank of England"
+    },
+    "JP": {
+      "observed_on": "2026-12-21",
+      "value": 1.5,
+      "last_change": "2026-12-21",
+      "national_source": "Bank of Japan"
+    }
+  },
+  "translation_note": "Перевод названий не является официальным переводом БМР."
+}
