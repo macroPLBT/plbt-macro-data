@@ -16,6 +16,8 @@ on:
       - tools/collect_bis_rates.py
       - tools/policy_rate_comparison.py
       - tools/collect_fed_chair.py
+      - tools/central_bank_schedule.py
+      - data/central_bank_schedule.json
       - data/chair_speech_history.json
       - tools/collect_ecb_fx.py
       - tools/chair_history.py

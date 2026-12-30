@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.chair_history import link_speeches
+from tools.central_bank_schedule import upcoming
 from tools.macro_history_quality import SERIES as HISTORY_SERIES, audit_history
 from tools.macro_regimes import (
     financial_stress_regime,
@@ -468,6 +469,13 @@ def _bis_rates() -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def _central_bank_schedule() -> list[dict]:
+    path = ROOT / "data" / "central_bank_schedule.json"
+    if not path.exists():
+        return []
+    return upcoming(json.loads(path.read_text(encoding="utf-8")), datetime.now(UTC).date())
+
+
 def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -> dict | None:
     path = ROOT / "data" / "fomc_survey.json"
     schedule_path = ROOT / "data" / "fomc_schedule.json"
@@ -605,6 +613,7 @@ def build(db_path: Path) -> dict[str, Any]:
             "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
               "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics), "ecb_rates": _ecb_rates(),
               "bis_rates": _bis_rates(),
+              "central_bank_schedule": _central_bank_schedule(),
               "policy_rate_comparison": compare_policy_rates(metrics, _ecb_rates(), _bis_rates()),
             "chair_history": _chair_history(), "fx_reference": _fx_reference(),
             "history_quality": history_quality}
