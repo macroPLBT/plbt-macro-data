@@ -20,6 +20,7 @@ from tools.macro_regimes import (
     liquidity_regime,
     rate_cycle,
 )
+from tools.policy_rate_comparison import compare_policy_rates
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
@@ -592,6 +593,7 @@ def build(db_path: Path) -> dict[str, Any]:
             "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
               "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics), "ecb_rates": _ecb_rates(),
               "bis_rates": _bis_rates(),
+              "policy_rate_comparison": compare_policy_rates(metrics, _ecb_rates(), _bis_rates()),
             "chair_history": _chair_history(), "fx_reference": _fx_reference(),
             "history_quality": history_quality}
 

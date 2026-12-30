@@ -14,6 +14,7 @@ on:
       - tools/collect_fomc_statements.py
       - tools/collect_ecb_rates.py
       - tools/collect_bis_rates.py
+      - tools/policy_rate_comparison.py
       - tools/collect_ecb_fx.py
       - tools/chair_history.py
       - data/chair_speech_history.json
