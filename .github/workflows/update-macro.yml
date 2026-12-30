@@ -40,6 +40,8 @@ on:
       - data/chair_speech_history.json
       - tools/check_macro_quality.py
       - data/fomc_communications.json
+      - tools/verify_central_bank_calendars.py
+      - data/fomc_schedule.json
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -147,6 +149,11 @@ jobs:
           if ! python -m tools.collect_ecb_fx data/fx_reference.json; then
             echo "::warning::ECB rates unavailable; retaining previous reference rates."
           fi
+      - name: Verify central bank meeting calendars
+        run: |
+          if ! python -m tools.verify_central_bank_calendars data/central_bank_schedule.json data/fomc_schedule.json; then
+            echo "::warning::Official calendar check failed; retaining the previous verified dates."
+          fi
       - name: Export the public macro snapshot
         run: python -m tools.export_macro macro.json
       - name: Check generated snapshot quality
@@ -157,7 +164,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/japan_labour.json requirements.txt data/japan_cpi.json data/japan_gdp.json data/fomc_survey.json data/boe_policy_expectations.json data/ecb_policy_expectations.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json data/central_bank_policy.json
+          git add macro.json data/japan_labour.json requirements.txt data/japan_cpi.json data/japan_gdp.json data/fomc_survey.json data/boe_policy_expectations.json data/ecb_policy_expectations.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json data/central_bank_policy.json data/central_bank_schedule.json data/fomc_schedule.json
           git commit -m "Update macro data snapshot"
           git push
 
