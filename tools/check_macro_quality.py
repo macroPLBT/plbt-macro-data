@@ -1,0 +1,183 @@
+"""Validate the public macro snapshot without changing or fetching data."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+
+BOUNDS: dict[str, tuple[float, float]] = {
+    "FED_IORB": (-10, 50),
+    "SOFR": (-10, 50),
+    "DGS10": (-10, 50),
+    "DGS2": (-10, 50),
+    "UST_2S10S": (-20, 20),
+    "DFII10": (-10, 50),
+    "CUSR0000SA0": (-50, 100),
+    "CUSR0000SA0L1E": (-50, 100),
+    "LNS14000000": (0, 40),
+    "CES0000000001": (0, 500_000),
+    "STLFSI4": (-10, 10),
+    "FED_RESERVE_BALANCES": (0, 20_000_000),
+    "FED_TREASURY_CASH_HOLDINGS": (0, 20_000_000),
+    "FED_REVERSE_REPO_TOTAL": (0, 20_000_000),
+    "FED_TOTAL_ASSETS": (0, 20_000_000),
+}
+VALID_STATUSES = {"актуально", "устарело", "Нет данных"}
+
+
+def _when(value: Any) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed.astimezone(UTC) if parsed.tzinfo else None
+
+
+def audit(snapshot: dict[str, Any], now: datetime | None = None) -> list[dict[str, str]]:
+    """Return errors and warnings; missing source values remain valid and explicit."""
+    now = now or datetime.now(UTC)
+    findings: list[dict[str, str]] = []
+
+    def add(severity: str, code: str, message: str, metric: str = "") -> None:
+        finding = {"severity": severity, "code": code, "message": message}
+        if metric:
+            finding["metric"] = metric
+        findings.append(finding)
+
+    if snapshot.get("schema_version") != 1:
+        add("error", "schema_version", "schema_version must equal 1")
+    generated = _when(snapshot.get("generated_at"))
+    if generated is None:
+        add("error", "generated_at", "generated_at must be timezone-aware ISO-8601")
+    elif generated > now:
+        add("error", "future_export", "generated_at is in the future")
+
+    metrics = snapshot.get("metrics")
+    if not isinstance(metrics, list):
+        add("error", "metrics", "metrics must be a list")
+        return findings
+    ids: set[str] = set()
+    source_totals: dict[str, list[int]] = {}
+    for metric in metrics:
+        if not isinstance(metric, dict):
+            add("error", "metric_type", "each metric must be an object")
+            continue
+        metric_id = metric.get("id")
+        if not isinstance(metric_id, str) or not metric_id:
+            add("error", "metric_id", "metric id must be a non-empty string")
+            continue
+        if metric_id in ids:
+            add("error", "duplicate_id", "duplicate metric id", metric_id)
+        ids.add(metric_id)
+        value = metric.get("value")
+        status = metric.get("status")
+        if status not in VALID_STATUSES:
+            add("error", "status", "unknown status", metric_id)
+        source = metric.get("source")
+        if value is None:
+            if status != "Нет данных":
+                add("error", "missing_status", "missing value must be marked Нет данных", metric_id)
+            continue
+        if isinstance(value, bool):
+            add("error", "value_type", "value must be numeric or null", metric_id)
+            continue
+        try:
+            numeric_value = float(value)
+        except (TypeError, ValueError):
+            add("error", "value_type", "value must be numeric or null", metric_id)
+            continue
+        if not math.isfinite(numeric_value):
+            add("error", "value_type", "value must be finite", metric_id)
+            continue
+        if not isinstance(source, str) or not source or source == "Нет данных":
+            add("error", "source", "present value needs a source", metric_id)
+        if not isinstance(metric.get("source_url"), str) or not metric["source_url"].startswith("https://"):
+            add("error", "source_url", "present value needs an HTTPS source URL", metric_id)
+        period = metric.get("as_of")
+        try:
+            if isinstance(period, str) and len(period) == 7:
+                period_date = date.fromisoformat(f"{period}-01")
+            else:
+                period_date = date.fromisoformat(period[:10]) if isinstance(period, str) else None
+        except ValueError:
+            period_date = None
+        if period_date is None:
+            add("error", "as_of", "present value needs an ISO observation date", metric_id)
+        elif period_date > now.date():
+            add("error", "future_observation", "observation date is in the future", metric_id)
+        checked = _when(metric.get("checked_at"))
+        if checked is None:
+            add("error", "checked_at", "present value needs timezone-aware checked_at", metric_id)
+        elif generated and checked > generated:
+            add("error", "check_after_export", "checked_at is later than generated_at", metric_id)
+        if status == "Нет данных":
+            add("error", "value_status", "numeric value cannot be marked Нет данных", metric_id)
+        out_of_bounds = (
+            metric_id in BOUNDS
+            and not BOUNDS[metric_id][0] <= numeric_value <= BOUNDS[metric_id][1]
+        )
+        if out_of_bounds:
+            low, high = BOUNDS[metric_id]
+            add(
+                "warning",
+                "out_of_range",
+                f"value outside broad plausibility range [{low}, {high}]",
+                metric_id,
+            )
+        if isinstance(source, str) and source and source != "Нет данных":
+            totals = source_totals.setdefault(source, [0, 0])
+            totals[0] += 1
+            totals[1] += int(status == "устарело")
+
+    sources = snapshot.get("sources")
+    if not isinstance(sources, list):
+        add("error", "sources", "sources must be a list")
+        return findings
+    health: dict[str, dict[str, Any]] = {}
+    for entry in sources:
+        if not isinstance(entry, dict) or not isinstance(entry.get("source"), str):
+            add("error", "source_health", "each source health entry needs a source")
+            continue
+        name = entry["source"]
+        if name in health:
+            add("error", "duplicate_source", "duplicate source health entry", name)
+        health[name] = entry
+    for name, (count, stale) in source_totals.items():
+        entry = health.get(name)
+        if entry is None:
+            add("error", "missing_source_health", "source has metrics but no health entry", name)
+            continue
+        expected = "устарело" if stale else "актуально"
+        if entry.get("metrics") != count or entry.get("stale") != stale:
+            add("error", "health_counts", "source health counts do not match metrics", name)
+        if entry.get("status") != expected:
+            add("error", "health_status", "source health status does not match metrics", name)
+    for name in health.keys() - source_totals.keys():
+        add("error", "orphan_source_health", "source health has no corresponding metric", name)
+    return findings
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    args = parser.parse_args()
+    snapshot = json.loads(args.snapshot.read_text(encoding="utf-8"))
+    findings = audit(snapshot)
+    for finding in findings:
+        metric = f" [{finding['metric']}]" if finding.get("metric") else ""
+        print(f"{finding['severity'].upper()} {finding['code']}{metric}: {finding['message']}")
+    errors = sum(finding["severity"] == "error" for finding in findings)
+    warnings = len(findings) - errors
+    print(f"Macro snapshot quality: {errors} errors, {warnings} warnings")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,50 @@
+name: Update PLBT macro data
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out data repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install collector dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check repository for credentials
+        run: python tools/check_secrets.py
+      - name: Collect public and keyed sources
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          BEA_USER_ID: ${{ secrets.BEA_USER_ID }}
+        run: |
+          if ! python -m tools.run_daily; then
+            echo "::warning::Some daily sources failed; export will show the last captured values as stale when needed."
+          fi
+          if ! python -m collectors.fed_h41; then
+            echo "::warning::H.4.1 collection failed; export will retain the last captured values."
+          fi
+      - name: Export the public macro snapshot
+        run: python -m tools.export_macro macro.json
+      - name: Check generated snapshot quality
+        run: python -m tools.check_macro_quality macro.json
+      - name: Check generated snapshot for credentials
+        run: python tools/check_secrets.py
+      - name: Save updated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add macro.json
+          git commit -m "Update macro data snapshot"
+          git push
+
+

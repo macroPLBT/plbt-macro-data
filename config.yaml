@@ -1,0 +1,146 @@
+version: 0.5.1
+timezone:
+  storage: UTC
+  display: Europe/Berlin
+instruments:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - US500
+  - NAS100
+sources:
+  - id: bls_public_api_v1
+    endpoint: https://api.bls.gov/publicAPI/v1/timeseries/data/
+    series:
+      - id: LNS14000000
+        name: US unemployment rate (seasonally adjusted)
+      - id: CUUR0000SA0
+        name: US CPI all items (not seasonally adjusted)
+      - id: CUSR0000SA0
+        name: US CPI all items (seasonally adjusted)
+      - id: CUSR0000SA0L1E
+        name: US CPI all items less food and energy (seasonally adjusted)
+      - id: CES0000000001
+        name: US total nonfarm employment (seasonally adjusted)
+      - id: CES0500000003
+        name: US average hourly earnings (seasonally adjusted)
+      - id: LNS11000000
+        name: US civilian labor force level (seasonally adjusted)
+      - id: LNS11300000
+        name: US civilian labor force participation rate (seasonally adjusted)
+      - id: LNS12300000
+        name: US employment-population ratio (seasonally adjusted)
+      - id: LNS12000000
+        name: US civilian employment level (seasonally adjusted)
+      - id: LNS13000000
+        name: US unemployment level (seasonally adjusted)
+      - id: LNS15000000
+        name: US not in labor force level (seasonally adjusted)
+      - id: CES3000000001
+        name: US manufacturing employees (seasonally adjusted)
+      - id: CES0500000008
+        name: US average weekly hours, total private (seasonally adjusted)
+      - id: CUUR0000SAF1
+        name: US CPI food (not seasonally adjusted)
+      - id: CUUR0000SA0E
+        name: US CPI energy (not seasonally adjusted)
+      - id: CUUR0000SAH1
+        name: US CPI shelter (not seasonally adjusted)
+      - id: WPUFD4
+        name: US PPI final demand (not seasonally adjusted)
+      - id: WPSFD4
+        name: US PPI final demand (seasonally adjusted)
+      - id: WPUFD49104
+        name: US PPI final demand less foods and energy (not seasonally adjusted)
+  - id: bls_release_calendar
+    endpoint: https://www.bls.gov/schedule/news_release/bls.ics
+    timezone: America/New_York
+    enabled: false
+    disabled_reason: HTTP 403 from the current runtime; no reliable direct sample fetched yet
+  - id: treasury_nominal_yield_curve
+    endpoint: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml
+    enabled: true
+    series: [DGS3MO, DGS2, DGS5, DGS10, DGS30]
+    notes: Daily par yields; source quotes are indicative and are not a real-time curve.
+  - id: treasury_real_yield_curve
+    endpoint: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml
+    enabled: true
+    series: [DFII5, DFII7, DFII10, DFII20, DFII30]
+    notes: Daily par real yields for TIPS; maturity set differs from nominal curve.
+  - id: nyfed_reference_rates
+    endpoint: https://markets.newyorkfed.org/api/rates
+    enabled: true
+    series: [SOFR, EFFR]
+    notes: Official reference rates; effective dates are not publication timestamps.
+  - id: fed_iorb
+    endpoint: https://www.federalreserve.gov/monetarypolicy/prates/PRATES.json
+    enabled: true
+    series: [FED_IORB]
+    notes: Board's current daily IORB rate; as-of and effective dates retained in raw JSON.
+  - id: nyfed_overnight_reverse_repo
+    endpoint: https://markets.newyorkfed.org/api/rp/reverserepo/all/results/lastTwoWeeks.json
+    enabled: true
+    series: [NYFED_ON_RRP_ACCEPTED_USD, NYFED_ON_RRP_AWARD_RATE]
+    notes: Daily operation results; raw JSON retained. USD amount and percent rate are distinct series.
+  - id: fed_h41
+    endpoint: https://www.federalreserve.gov/releases/h41/data/FRB_h41_xml.zip
+    enabled: true
+    schedule: weekly Friday 05:20 Europe/Berlin
+    series:
+      - FED_RESERVE_BALANCES
+      - FED_TREASURY_CASH_HOLDINGS
+      - FED_REVERSE_REPO_TOTAL
+      - FED_TOTAL_ASSETS
+    notes: Official H.4.1 SDMX XML archive; values retain source units of USD millions.
+  - id: fred_alfred
+    endpoint: https://api.stlouisfed.org/fred/series/observations
+    enabled: true
+    requires_key: FRED_API_KEY
+    notes: >-
+      All 21 series IDs were accepted by the live API in the owner run of 2026-11-30
+      (9 latest, 12 vintages). ISM/PMI is not on FRED; University of Michigan
+      sentiment is left out until its terms are checked (P10).
+    vintage_series:
+      - {id: CPIAUCSL, name: US CPI all items (SA), observation_start: "2000-01-01"}
+      - {id: CPILFESL, name: US core CPI (SA), observation_start: "2000-01-01"}
+      - {id: PCEPI, name: US PCE price index, observation_start: "2000-01-01"}
+      - {id: PCEPILFE, name: US core PCE price index, observation_start: "2000-01-01"}
+      - {id: PAYEMS, name: US total nonfarm payrolls (SA), observation_start: "2000-01-01"}
+      - {id: UNRATE, name: US unemployment rate (SA), observation_start: "2000-01-01"}
+      - {id: CES0500000003, name: US average hourly earnings private (SA), observation_start: "2006-01-01"}
+      - {id: GDPC1, name: US real GDP, observation_start: "2000-01-01"}
+      - {id: GDP, name: US nominal GDP, observation_start: "2000-01-01"}
+      - {id: RSAFS, name: US advance retail sales and food services, observation_start: "2000-01-01"}
+      - {id: ICSA, name: US initial jobless claims (SA), observation_start: "2015-01-01"}
+      - {id: JTSJOL, name: US JOLTS job openings, observation_start: "2015-01-01"}
+    latest_series:
+      - {id: VIXCLS, name: CBOE VIX close, observation_start: "2024-01-01"}
+      - {id: BAMLH0A0HYM2, name: ICE BofA US high yield OAS, observation_start: "2024-01-01"}
+      - {id: BAMLC0A0CM, name: ICE BofA US corporate OAS, observation_start: "2024-01-01"}
+      - {id: NFCI, name: Chicago Fed national financial conditions index, observation_start: "2024-01-01"}
+      - {id: STLFSI4, name: St. Louis Fed financial stress index, observation_start: "2024-01-01"}
+      - {id: WALCL, name: Fed total assets (H.4.1 cross-check), observation_start: "2024-01-01"}
+      - {id: WTREGEN, name: Treasury General Account (H.4.1 cross-check), observation_start: "2024-01-01"}
+      - {id: WRESBAL, name: Reserve balances (H.4.1 cross-check), observation_start: "2024-01-01"}
+      - {id: RRPONTSYD, name: ON RRP take-up (cross-check), observation_start: "2024-01-01"}
+  - id: bea_nipa
+    endpoint: https://apps.bea.gov/api/data
+    enabled: true
+    requires_key: BEA_USER_ID
+    recent_years: 3
+    backfill_start_year: 1990
+    notes: >-
+      Primary-source cross-check for FRED (stage 3C). Tables and response layout were
+      accepted by the live API in the owner run of 2026-11-30 (recent-years mode).
+      BEA has no revision history in the API; the archive records when it first saw
+      each value. All-years backfill runs in 10-year chunks from backfill_start_year.
+    tables:
+      - {table_name: T10101, frequency: Q, name: "NIPA T10101 quarterly (real GDP growth)"}
+      - {table_name: T20600, frequency: M, name: "NIPA T20600 monthly (personal income and outlays)"}
+      - {table_name: T20804, frequency: M, name: "NIPA T20804 monthly (PCE price indexes)"}
+schedule: {}
+thresholds: {}
+storage:
+  raw_dir: data/raw
+  sqlite_path: data/ultra.sqlite3
