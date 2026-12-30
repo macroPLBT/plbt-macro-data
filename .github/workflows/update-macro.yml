@@ -19,6 +19,8 @@ on:
       - tools/central_bank_schedule.py
       - tools/collect_eurostat_ea.py
       - tools/ecb_policy_factors.py
+      - tools/collect_ons_uk.py
+      - tools/boe_policy_factors.py
       - data/central_bank_schedule.json
       - data/chair_speech_history.json
       - tools/collect_ecb_fx.py
@@ -88,6 +90,11 @@ jobs:
           if ! python -m tools.collect_eurostat_ea data/eurostat_ea.json; then
             echo "::warning::Eurostat unavailable; retaining previous observations."
           fi
+      - name: Collect ONS UK observations
+        run: |
+          if ! python -m tools.collect_ons_uk data/ons_uk.json; then
+            echo "::warning::ONS unavailable; retaining previous observations."
+          fi
       - name: Collect BIS policy rates
         run: |
           if ! python -m tools.collect_bis_rates data/bis_rates.json; then
@@ -113,7 +120,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json
+          git add macro.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json
           git commit -m "Update macro data snapshot"
           git push
 
