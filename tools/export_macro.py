@@ -253,6 +253,70 @@ def _fed_sep_projection_metrics(db: sqlite3.Connection) -> list[dict[str, Any]]:
     return result
 
 
+def _fed_policy_factors(db: sqlite3.Connection, metrics: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Explain observable inputs without combining them into a rate forecast."""
+    by_id = {metric["id"]: metric for metric in metrics}
+    factors: list[dict[str, Any]] = []
+    cpi = by_id.get("CUSR0000SA0", {})
+    if cpi.get("value") is not None:
+        gap = round(float(cpi["value"]) - 2.0, 2)
+        tilt = "к более жёсткой политике" if gap > 0.25 else "к более мягкой политике" if gap < -0.25 else "без выраженного наклона"
+        factors.append({
+            "id": "inflation_gap", "label": "Инфляция против цели 2%",
+            "value": f"{float(cpi['value']):.2f}% г/г; отклонение {gap:+.2f} п.п.",
+            "tilt": tilt,
+            "explanation": "Сравнение headline CPI с долгосрочной целью ФРС; это давление одного фактора, не прогноз решения.",
+            "as_of": cpi.get("as_of"), "source": "BLS; цель ФРС 2%",
+            "source_url": cpi.get("source_url", "https://www.bls.gov/cpi/")
+        })
+    else:
+        factors.append({"id":"inflation_gap","label":"Инфляция против цели 2%","value":"Нет данных","tilt":"не оценён","explanation":"Нет актуального headline CPI.","source":"Нет данных"})
+
+    labor = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone()
+    labor_rows = db.execute(
+        "SELECT period_year,period_code,value_numeric FROM observations "
+        "WHERE series_id='LNS14000000' AND value_numeric IS NOT NULL AND period_code GLOB 'M[01][0-9]' "
+        "AND period_code<>'M13' ORDER BY period_year DESC,period_code DESC,id DESC"
+    ).fetchall() if labor else []
+    if len(labor_rows) >= 2:
+        current = labor_rows[0]
+        current_date = date(int(current[0]), int(current[1][1:]), 1)
+        prior = next((row for row in labor_rows[1:] if
+                      (current_date.year-int(row[0]))*12 + current_date.month-int(row[1][1:]) >= 3), None)
+        if prior:
+            delta = round(float(current[2])-float(prior[2]), 2)
+            tilt = "к более мягкой политике" if delta >= 0.2 else "к более жёсткой политике" if delta <= -0.2 else "без выраженного наклона"
+            factors.append({"id":"labor_trend","label":"Безработица: изменение за квартал",
+                "value":f"{float(current[2]):.1f}% сейчас; {delta:+.2f} п.п. за 3+ месяца",
+                "tilt":tilt,"explanation":"Рост безработицы означает охлаждение рынка труда; сравнение использует последнее наблюдение и доступное значение не моложе трёх месяцев.",
+                "as_of":f"{current[0]}-{current[1][1:]}","source":"BLS",
+                "source_url":"https://api.bls.gov/publicAPI/v1/timeseries/data/"})
+        else:
+            factors.append({"id":"labor_trend","label":"Безработица: изменение за квартал","value":"Нет сопоставимого значения за прошлый квартал","tilt":"не оценён","explanation":"Одного уровня безработицы недостаточно для оценки направления.","source":"BLS"})
+    else:
+        factors.append({"id":"labor_trend","label":"Безработица: изменение за квартал","value":"Нет данных","tilt":"не оценён","explanation":"Недостаточно месячных наблюдений.","source":"Нет данных"})
+
+    target = by_id.get("FED_POLICY_TARGET_RANGE", {})
+    core = by_id.get("CUSR0000SA0L1E", {})
+    if target.get("value") and core.get("value") is not None:
+        match = re.fullmatch(r"\s*([0-9.]+)[–-]([0-9.]+)\s*", str(target["value"]))
+        if match:
+            midpoint = (float(match.group(1))+float(match.group(2)))/2
+            real_proxy = round(midpoint-float(core["value"]),2)
+            factors.append({"id":"expost_real_policy_rate","label":"Простая ex-post реальная ставка",
+                "value":f"{real_proxy:+.2f} п.п. (середина диапазона минус базовый CPI г/г)",
+                "tilt":"не определён без оценки нейтральной ставки",
+                "explanation":"Грубый backward-looking proxy; не является ожидаемой реальной ставкой и сам по себе не классифицирует политику как ограничительную.",
+                "as_of":target.get("as_of"),"source":"Federal Reserve; BLS",
+                "source_url":"https://fred.stlouisfed.org/series/DFEDTARL"})
+    if not any(f["id"] == "expost_real_policy_rate" for f in factors):
+        factors.append({"id":"expost_real_policy_rate","label":"Простая ex-post реальная ставка","value":"Нет данных","tilt":"не оценён","explanation":"Нужны действующий диапазон и базовый CPI.","source":"Нет данных"})
+
+    factors.append({"id":"growth","label":"Рост экономики","value":"Нет данных в опубликованном снимке","tilt":"не оценён","explanation":"В macro.json нет актуального темпа GDP, пригодного для объяснения решения.","source":"Нет данных"})
+    factors.append({"id":"exchange_rate","label":"Курс доллара","value":"Нет данных","tilt":"не оценён","explanation":"Ряд доллара не включён в текущий экспорт; валютное давление не оценивается.","source":"Нет данных"})
+    return factors
+
+
 def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:
     schedule_path = ROOT / "data" / "fomc_schedule.json"
     missing = {
@@ -317,6 +381,7 @@ def build(db_path: Path) -> dict[str, Any]:
         ]
         metrics.extend(_fed_policy_metrics(connection))
         metrics.extend(_fed_sep_projection_metrics(connection))
+        policy_factors = _fed_policy_factors(connection, metrics)
     metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
@@ -333,7 +398,8 @@ def build(db_path: Path) -> dict[str, Any]:
     for entry in source_health.values():
         entry["status"] = "устарело" if entry["stale"] else "актуально"
     return {"schema_version": 1, "generated_at": datetime.now(UTC).isoformat(),
-            "metrics": metrics, "sources": list(source_health.values())}
+            "metrics": metrics, "sources": list(source_health.values()),
+            "policy_factors": policy_factors}
 
 
 def main() -> None:
