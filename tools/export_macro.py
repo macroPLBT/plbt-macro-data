@@ -407,7 +407,8 @@ def _fomc_communications() -> dict[str, Any] | None:
                                "changed": before != after})
     return {"verified_on": data.get("verified_on"), "verification": "curated",
             "chair": data.get("chair"), "previous": previous, "current": current,
-            "comparison": comparison}
+            "comparison": comparison, "minutes": data.get("minutes"),
+            "sep_comparison": data.get("sep_comparison")}
 
 
 def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:

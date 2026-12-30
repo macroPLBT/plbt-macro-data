@@ -19,6 +19,27 @@
       }
     ]
   },
+  "minutes": {
+    "meeting_date": "2026-10-28",
+    "source": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+    "vote_for": 10,
+    "vote_against": 2,
+    "summary": [
+      "Часть участников отмечала ужесточение финансовых условий после сентября.",
+      "Участники обсуждали устойчивость потребления и инвестиций при слабости жилищного сектора."
+    ]
+  },
+  "sep_comparison": {
+    "previous_date": "2026-09-16",
+    "current_date": "2026-12-09",
+    "source": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+    "years": [
+      {"year": 2026, "previous": 4.1, "current": 4.1},
+      {"year": 2027, "previous": 4.1, "current": 4.6},
+      {"year": 2028, "previous": 3.9, "current": 4.1},
+      {"year": 2029, "previous": 3.6, "current": 3.6}
+    ]
+  },
   "statements": [
     {
       "date": "2026-10-28",
