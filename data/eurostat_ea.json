@@ -1,0 +1,82 @@
+{
+  "area": "EA21",
+  "collected_at": "2026-12-30T04:32:04.009620+00:00",
+  "series": {
+    "inflation": {
+      "dataset": "prc_hicp_minr",
+      "updated": "2026-12-17T11:00:00+0100",
+      "source": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en",
+      "points": [
+        {
+          "period": "2026-08",
+          "value": 3.2,
+          "flag": null
+        },
+        {
+          "period": "2026-09",
+          "value": 3.8,
+          "flag": null
+        },
+        {
+          "period": "2026-10",
+          "value": 4.0,
+          "flag": null
+        },
+        {
+          "period": "2026-11",
+          "value": 3.7,
+          "flag": null
+        }
+      ]
+    },
+    "unemployment": {
+      "dataset": "une_rt_m",
+      "updated": "2026-12-22T11:00:00+0100",
+      "source": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table?lang=en",
+      "points": [
+        {
+          "period": "2026-08",
+          "value": 6.5,
+          "flag": null
+        },
+        {
+          "period": "2026-09",
+          "value": 6.5,
+          "flag": null
+        },
+        {
+          "period": "2026-10",
+          "value": 6.6,
+          "flag": null
+        }
+      ]
+    },
+    "growth": {
+      "dataset": "namq_10_gdp",
+      "updated": "2026-12-23T11:00:00+0100",
+      "source": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=en",
+      "points": [
+        {
+          "period": "2025-Q4",
+          "value": 0.2,
+          "flag": null
+        },
+        {
+          "period": "2026-Q1",
+          "value": 0.0,
+          "flag": null
+        },
+        {
+          "period": "2026-Q2",
+          "value": 0.7,
+          "flag": null
+        },
+        {
+          "period": "2026-Q3",
+          "value": 0.4,
+          "flag": null
+        }
+      ]
+    }
+  }
+}

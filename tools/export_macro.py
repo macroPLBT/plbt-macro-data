@@ -14,6 +14,7 @@ from typing import Any
 
 from tools.chair_history import link_speeches
 from tools.central_bank_schedule import upcoming
+from tools.ecb_policy_factors import policy_factors as ecb_policy_factors
 from tools.macro_history_quality import SERIES as HISTORY_SERIES, audit_history
 from tools.macro_regimes import (
     financial_stress_regime,
@@ -476,6 +477,11 @@ def _central_bank_schedule() -> list[dict]:
     return upcoming(json.loads(path.read_text(encoding="utf-8")), datetime.now(UTC).date())
 
 
+def _eurostat_ea() -> dict | None:
+    path = ROOT / "data" / "eurostat_ea.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -> dict | None:
     path = ROOT / "data" / "fomc_survey.json"
     schedule_path = ROOT / "data" / "fomc_schedule.json"
@@ -594,6 +600,7 @@ def build(db_path: Path) -> dict[str, Any]:
                                                  _fred_history(connection, "DTWEXBGS"))
         history_quality = [audit_history(s, _fred_history(connection, s)) for s in HISTORY_SERIES]
     metrics.append(_next_fomc_metric())
+    policy_factors.extend(ecb_policy_factors(_eurostat_ea(), _ecb_rates(), datetime.now(UTC).date()))
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
         source = metric.get("source")
