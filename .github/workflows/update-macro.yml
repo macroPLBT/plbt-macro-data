@@ -12,6 +12,7 @@ on:
       - tools/collect_fomc_sep.py
       - tools/collect_fomc_minutes.py
       - tools/collect_fomc_statements.py
+      - tools/collect_ecb_rates.py
       - tools/collect_ecb_fx.py
       - tools/chair_history.py
       - data/chair_speech_history.json
@@ -69,6 +70,11 @@ jobs:
           if ! python -m tools.collect_fomc_statements data/fomc_statement_signals.json; then
             echo "::warning::Statements unavailable; retaining previous comparison."
           fi
+      - name: Collect ECB policy rates
+        run: |
+          if ! python -m tools.collect_ecb_rates data/ecb_rates.json; then
+            echo "::warning::ECB rates unavailable; retaining previous rates."
+          fi
       - name: Collect ECB reference exchange rates
         run: |
           if ! python -m tools.collect_ecb_fx data/fx_reference.json; then
@@ -84,7 +90,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json
+          git add macro.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json
           git commit -m "Update macro data snapshot"
           git push
 

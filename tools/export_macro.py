@@ -453,6 +453,11 @@ def _fomc_communications() -> dict[str, Any] | None:
             "statement_signals": signals}
 
 
+def _ecb_rates() -> dict | None:
+    path = ROOT / "data" / "ecb_rates.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -> dict | None:
     path = ROOT / "data" / "fomc_survey.json"
     schedule_path = ROOT / "data" / "fomc_schedule.json"
@@ -580,7 +585,7 @@ def build(db_path: Path) -> dict[str, Any]:
     return {"schema_version": 1, "generated_at": datetime.now(UTC).isoformat(),
             "metrics": metrics, "sources": list(source_health.values()),
             "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
-            "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics),
+              "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics), "ecb_rates": _ecb_rates(),
             "chair_history": _chair_history(), "fx_reference": _fx_reference(),
             "history_quality": history_quality}
 
