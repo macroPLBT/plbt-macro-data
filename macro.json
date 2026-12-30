@@ -1,198 +1,272 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T08:21:42.992256+00:00",
+  "generated_at": "2026-12-30T08:23:07.749388+00:00",
   "metrics": [
     {
       "id": "FED_IORB",
       "label": "Ставка IORB",
-      "value": null,
+      "value": "4.15",
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-30",
+      "checked_at": "2026-12-30T08:22:07.268002Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
     },
     {
       "id": "SOFR",
       "label": "SOFR",
-      "value": null,
+      "value": "4.22",
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-28",
+      "checked_at": "2026-12-30T08:22:06.921774Z",
+      "source": "NY Fed",
+      "source_url": "https://markets.newyorkfed.org/",
+      "status": "актуально"
     },
     {
       "id": "DGS10",
       "label": "Доходность США 10 лет",
-      "value": null,
+      "value": "5.07",
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:06.513073Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
     },
     {
       "id": "DGS2",
       "label": "Доходность США 2 года",
-      "value": null,
+      "value": "4.85",
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:06.513073Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
     },
     {
       "id": "UST_2S10S",
       "label": "Спред 10Y–2Y",
-      "value": null,
+      "value": "0.22",
       "unit": "п.п.",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:07.595981Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
     },
     {
       "id": "DFII10",
       "label": "Реальная доходность 10 лет",
-      "value": null,
+      "value": "2.89",
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:06.668672Z",
+      "source": "Treasury",
+      "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "актуально"
     },
     {
       "id": "CUSR0000SA0",
       "label": "ИПЦ, год к году",
-      "value": null,
+      "value": 3.73,
       "unit": "% г/г",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-11-01",
+      "checked_at": "2026-12-30T08:22:06.238331Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
     },
     {
       "id": "CUSR0000SA0L1E",
       "label": "Базовый ИПЦ, год к году",
-      "value": null,
+      "value": 2.93,
       "unit": "% г/г",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-11-01",
+      "checked_at": "2026-12-30T08:22:06.238331Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
     },
     {
       "id": "LNS14000000",
       "label": "Безработица США",
-      "value": null,
+      "value": "4.0",
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-11",
+      "checked_at": "2026-12-30T08:22:06.238331Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
     },
     {
       "id": "CES0000000001",
       "label": "Занятость вне сельского хозяйства",
-      "value": null,
+      "value": "159209",
       "unit": "тыс. человек",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-11",
+      "checked_at": "2026-12-30T08:22:06.238331Z",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "status": "актуально"
     },
     {
       "id": "STLFSI4",
       "label": "Стресс финансовых рынков",
-      "value": null,
+      "value": "-0.2358",
       "unit": "индекс",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-18",
+      "checked_at": "2026-12-30T08:22:24.141165Z",
+      "source": "Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
+      "status": "актуально"
     },
     {
       "id": "A191RL1Q225SBEA",
       "label": "Рост реального ВВП США",
-      "value": null,
+      "value": "4.3",
       "unit": "% годовых",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-07-01",
+      "checked_at": "2026-12-30T08:22:27.737175Z",
+      "source": "BEA",
+      "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+      "status": "актуально"
     },
     {
       "id": "DTWEXBGS",
       "label": "Широкий индекс доллара США",
-      "value": null,
+      "value": "125.3748",
       "unit": "индекс",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-24",
+      "checked_at": "2026-12-30T08:22:28.650727Z",
+      "source": "Federal Reserve",
+      "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "status": "актуально"
     },
     {
       "id": "FED_RESERVE_BALANCES",
       "label": "Резервы банков ФРС",
-      "value": null,
+      "value": "3006153",
       "unit": "млн USD",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T08:22:38.907865Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
     },
     {
       "id": "FED_TREASURY_CASH_HOLDINGS",
       "label": "Счёт Казначейства в ФРС",
-      "value": null,
+      "value": "225",
       "unit": "млн USD",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T08:22:38.907865Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
     },
     {
       "id": "FED_REVERSE_REPO_TOTAL",
       "label": "Обратное РЕПО ФРС",
-      "value": null,
+      "value": "319755",
       "unit": "млн USD",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T08:22:38.907865Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
     },
     {
       "id": "FED_TOTAL_ASSETS",
       "label": "Активы ФРС",
-      "value": null,
+      "value": "6758063",
       "unit": "млн USD",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-23",
+      "checked_at": "2026-12-30T08:22:38.907865Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/",
+      "status": "актуально"
     },
     {
       "id": "FED_POLICY_TARGET_RANGE",
       "label": "Целевой диапазон ставки ФРС",
-      "value": null,
+      "value": "4.00–4.25",
+      "value_type": "text",
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:26.038519Z",
+      "source": "Federal Reserve",
+      "source_url": "https://fred.stlouisfed.org/series/DFEDTARL",
+      "status": "актуально"
     },
     {
       "id": "FED_POLICY_LAST_CHANGE",
       "label": "Последнее изменение диапазона ФРС",
-      "value": null,
+      "value": "Повышение 25 б.п.",
+      "value_type": "text",
       "unit": "",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "as_of": "2026-12-10",
+      "checked_at": "2026-12-30T08:22:26.038519Z",
+      "source": "Federal Reserve",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+      "status": "актуально"
     },
     {
       "id": "FED_SEP_MEDIAN_2026",
       "label": "Медиана FOMC SEP на конец 2026 года",
-      "value": null,
+      "value": 4.1,
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "status": "актуально",
+      "source": "Federal Reserve",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:26.894993Z",
+      "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
       "id": "FED_SEP_MEDIAN_2027",
       "label": "Медиана FOMC SEP на конец 2027 года",
-      "value": null,
+      "value": 4.6,
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "status": "актуально",
+      "source": "Federal Reserve",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:26.894993Z",
+      "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
       "id": "FED_SEP_MEDIAN_2028",
       "label": "Медиана FOMC SEP на конец 2028 года",
-      "value": null,
+      "value": 4.1,
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "status": "актуально",
+      "source": "Federal Reserve",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:26.894993Z",
+      "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
       "id": "FED_SEP_MEDIAN_2029",
       "label": "Медиана FOMC SEP на конец 2029 года",
-      "value": null,
+      "value": 3.6,
       "unit": "%",
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "status": "актуально",
+      "source": "Federal Reserve",
+      "as_of": "2026-12-29",
+      "checked_at": "2026-12-30T08:22:26.894993Z",
+      "source_url": "https://fred.stlouisfed.org/series/FEDTARMD"
     },
     {
       "id": "PCE_YOY",
       "label": "Инфляция PCE, год к году",
       "unit": "%",
-      "value": null,
-      "status": "Нет данных",
-      "source": "Нет данных"
+      "value": 3.75,
+      "status": "актуально",
+      "source": "BEA через FRED",
+      "as_of": "2026-11-01",
+      "checked_at": "2026-12-30T08:23:07.732005+00:00",
+      "source_url": "https://fred.stlouisfed.org/series/PCEPI"
     },
     {
       "id": "FOMC_NEXT_MEETING",
@@ -201,7 +275,7 @@
       "value_type": "text",
       "unit": "",
       "as_of": "2026-12-30",
-      "checked_at": "2026-12-30T08:21:42.988891+00:00",
+      "checked_at": "2026-12-30T08:23:07.748709+00:00",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "предварительно"
@@ -210,9 +284,51 @@
   "sources": [
     {
       "source": "Federal Reserve",
+      "metrics": 13,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T08:23:07.748709+00:00",
+      "status": "актуально"
+    },
+    {
+      "source": "NY Fed",
       "metrics": 1,
       "stale": 0,
-      "latest_checked_at": "2026-12-30T08:21:42.988891+00:00",
+      "latest_checked_at": "2026-12-30T08:22:06.921774Z",
+      "status": "актуально"
+    },
+    {
+      "source": "Treasury",
+      "metrics": 4,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T08:22:07.595981Z",
+      "status": "актуально"
+    },
+    {
+      "source": "BLS",
+      "metrics": 4,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T08:22:06.238331Z",
+      "status": "актуально"
+    },
+    {
+      "source": "Federal Reserve Bank of St. Louis",
+      "metrics": 1,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T08:22:24.141165Z",
+      "status": "актуально"
+    },
+    {
+      "source": "BEA",
+      "metrics": 1,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T08:22:27.737175Z",
+      "status": "актуально"
+    },
+    {
+      "source": "BEA через FRED",
+      "metrics": 1,
+      "stale": 0,
+      "latest_checked_at": "2026-12-30T08:23:07.732005+00:00",
       "status": "актуально"
     }
   ],
@@ -220,42 +336,52 @@
     {
       "id": "inflation_gap",
       "label": "Инфляция PCE против цели 2%",
-      "value": "Нет данных",
-      "tilt": "не оценён",
-      "explanation": "Нет сопоставимых значений PCE год к году.",
-      "source": "Нет данных"
+      "value": "3.75% г/г; отклонение +1.75 п.п.",
+      "tilt": "к более жёсткой политике",
+      "explanation": "Годовое изменение PCE сравнивается с долгосрочной целью ФРС. Наклон отражает один фактор.",
+      "as_of": "2026-11-01",
+      "source": "BEA через FRED",
+      "source_url": "https://fred.stlouisfed.org/series/PCEPI"
     },
     {
       "id": "labor_trend",
       "label": "Безработица: изменение за квартал",
-      "value": "Нет данных",
-      "tilt": "не оценён",
-      "explanation": "Недостаточно месячных наблюдений.",
-      "source": "Нет данных"
+      "value": "4.0% сейчас; -0.10 п.п. за 3+ месяца",
+      "tilt": "без выраженного наклона",
+      "explanation": "Рост безработицы означает охлаждение рынка труда; сравнение использует последнее наблюдение и доступное значение не моложе трёх месяцев.",
+      "as_of": "2026-11",
+      "source": "BLS",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/"
     },
     {
       "id": "expost_real_policy_rate",
       "label": "Простая ex-post реальная ставка",
-      "value": "Нет данных",
-      "tilt": "не оценён",
-      "explanation": "Нужны действующий диапазон и базовый CPI.",
-      "source": "Нет данных"
+      "value": "+1.19 п.п. (середина диапазона минус базовый CPI г/г)",
+      "tilt": "не определён без оценки нейтральной ставки",
+      "explanation": "Грубый backward-looking proxy; не является ожидаемой реальной ставкой и сам по себе не классифицирует политику как ограничительную.",
+      "as_of": "2026-12-29",
+      "source": "Federal Reserve; BLS",
+      "source_url": "https://fred.stlouisfed.org/series/DFEDTARL"
     },
     {
       "id": "growth",
-      "label": "Рост экономики",
-      "value": "Нет данных",
-      "tilt": "не оценён",
-      "explanation": "Нет квартального темпа реального ВВП.",
-      "source": "Нет данных"
+      "label": "Рост реального ВВП США",
+      "value": "4.30% в годовом выражении; ранее 2.20% (2026-04-01)",
+      "tilt": "не определён без оценки потенциального роста",
+      "explanation": "Темп к предыдущему кварталу с пересчётом на год. Сильный спрос может поддерживать инфляцию, но один темп ВВП не определяет решение ФРС.",
+      "as_of": "2026-07-01",
+      "source": "BEA через FRED",
+      "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA"
     },
     {
       "id": "exchange_rate",
       "label": "Широкий индекс доллара США",
-      "value": "Нет сопоставимых данных за 90 дней",
-      "tilt": "не оценён",
-      "explanation": "Для изменения курса нужны два наблюдения с сопоставимыми датами.",
-      "source": "Нет данных"
+      "value": "125.37; +4.19% с 2026-09-25",
+      "tilt": "зависит от переноса курса в цены",
+      "explanation": "Укрепление доллара может снижать импортные цены и сдерживать спрос. Эффект зависит от причин изменения курса.",
+      "as_of": "2026-12-24",
+      "source": "Federal Reserve через FRED",
+      "source_url": "https://fred.stlouisfed.org/series/DTWEXBGS"
     },
     {
       "id": "ecb_inflation",
@@ -1402,7 +1528,64 @@
     }
   },
   "market_regimes": {
-    "history": [],
+    "history": [
+      {
+        "quarter": "2024 Q4",
+        "growth": 2.4,
+        "pce_yoy": 2.65,
+        "growth_state": "high",
+        "inflation_state": "high"
+      },
+      {
+        "quarter": "2025 Q1",
+        "growth": 0.1,
+        "pce_yoy": 2.26,
+        "growth_state": "high",
+        "inflation_state": "high"
+      },
+      {
+        "quarter": "2025 Q2",
+        "growth": 4.0,
+        "pce_yoy": 2.61,
+        "growth_state": "high",
+        "inflation_state": "high"
+      },
+      {
+        "quarter": "2025 Q3",
+        "growth": 3.9,
+        "pce_yoy": 2.78,
+        "growth_state": "high",
+        "inflation_state": "high"
+      },
+      {
+        "quarter": "2025 Q4",
+        "growth": 0.2,
+        "pce_yoy": 2.78,
+        "growth_state": "high",
+        "inflation_state": "high"
+      },
+      {
+        "quarter": "2026 Q1",
+        "growth": 2.5,
+        "pce_yoy": 3.37,
+        "growth_state": "high",
+        "inflation_state": "high"
+      },
+      {
+        "quarter": "2026 Q2",
+        "growth": 2.2,
+        "pce_yoy": 3.45,
+        "growth_state": "high",
+        "inflation_state": "high"
+      },
+      {
+        "quarter": "2026 Q3",
+        "growth": 4.3,
+        "pce_yoy": 3.7,
+        "growth_state": "high",
+        "inflation_state": "high"
+      }
+    ],
     "method": "two_quarter_hysteresis",
     "growth_band": [
       1.5,
@@ -1416,10 +1599,73 @@
       "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
       "https://fred.stlouisfed.org/series/PCEPI"
     ],
-    "liquidity": null,
-    "rates": null,
-    "risk": null,
-    "risk_inputs": []
+    "liquidity": {
+      "as_of": "2026-12-23",
+      "from": "2026-11-25",
+      "change_pct": 2.65,
+      "state": "high",
+      "source_url": "https://www.federalreserve.gov/releases/h41/",
+      "method": "four_week_reserves_two_week_confirmation"
+    },
+    "rates": {
+      "as_of": "2026-12-29",
+      "from": "2026-09-30",
+      "change_bp": 25.0,
+      "state": "hiking",
+      "source_url": "https://fred.stlouisfed.org/series/DFEDTARU"
+    },
+    "risk": {
+      "as_of": "2026-12-18",
+      "index": -0.236,
+      "state": "low",
+      "dollar_change_pct": 1.85,
+      "dollar_from": "2026-11-20",
+      "dollar_as_of": "2026-12-18",
+      "source_url": "https://fred.stlouisfed.org/series/STLFSI4",
+      "dollar_url": "https://fred.stlouisfed.org/series/DTWEXBGS"
+    },
+    "risk_inputs": [
+      {
+        "id": "VIXCLS",
+        "label": "VIX",
+        "value": 15.43,
+        "unit": "индексных пунктов",
+        "as_of": "2026-12-28",
+        "change_28d": -6.42,
+        "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
+        "note": "Отдельный рыночный показатель; не самостоятельный сигнал сделки."
+      },
+      {
+        "id": "BAMLH0A0HYM2",
+        "label": "Спред high-yield США",
+        "value": 3.52,
+        "unit": "п.п.",
+        "as_of": "2026-12-28",
+        "change_28d": -0.08,
+        "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+        "note": "Отдельный рыночный показатель; не самостоятельный сигнал сделки."
+      },
+      {
+        "id": "BAMLC0A0CM",
+        "label": "Спред корпоративных облигаций США",
+        "value": 0.96,
+        "unit": "п.п.",
+        "as_of": "2026-12-28",
+        "change_28d": 0.0,
+        "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
+        "note": "Отдельный рыночный показатель; не самостоятельный сигнал сделки."
+      },
+      {
+        "id": "NFCI",
+        "label": "Условия финансового рынка США",
+        "value": -0.438,
+        "unit": "пункта индекса",
+        "as_of": "2026-12-18",
+        "change_28d": -0.011,
+        "source_url": "https://fred.stlouisfed.org/series/NFCI",
+        "note": "Отдельный рыночный показатель; не самостоятельный сигнал сделки."
+      }
+    ]
   },
   "fomc_survey": {
     "survey_date": "2026-10-14",
@@ -1433,7 +1679,7 @@
       "pctl50": 4.13,
       "pctl25": 4.13
     },
-    "superseded": false
+    "superseded": true
   },
   "ecb_rates": {
     "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
@@ -1872,7 +2118,56 @@
       }
     ]
   },
-  "policy_rate_comparison": [],
+  "policy_rate_comparison": [
+    {
+      "pair": "EURUSD",
+      "base": {
+        "value": 2.75,
+        "date": "2026-12-30",
+        "basis": "депозитная ставка ЕЦБ",
+        "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
+      },
+      "quote": {
+        "value": 4.125,
+        "date": "2026-12-29",
+        "basis": "середина диапазона ФРС",
+        "source": "https://fred.stlouisfed.org/series/DFEDTARL"
+      },
+      "spread_pp": -1.375
+    },
+    {
+      "pair": "GBPUSD",
+      "base": {
+        "value": 4.0,
+        "date": "2026-12-18",
+        "basis": "Bank of England",
+        "source": "https://data.bis.org/topics/CBPOL"
+      },
+      "quote": {
+        "value": 4.125,
+        "date": "2026-12-29",
+        "basis": "середина диапазона ФРС",
+        "source": "https://fred.stlouisfed.org/series/DFEDTARL"
+      },
+      "spread_pp": -0.125
+    },
+    {
+      "pair": "USDJPY",
+      "base": {
+        "value": 4.125,
+        "date": "2026-12-29",
+        "basis": "середина диапазона ФРС",
+        "source": "https://fred.stlouisfed.org/series/DFEDTARL"
+      },
+      "quote": {
+        "value": 1.5,
+        "date": "2026-12-21",
+        "basis": "Bank of Japan",
+        "source": "https://data.bis.org/topics/CBPOL"
+      },
+      "spread_pp": 2.625
+    }
+  ],
   "chair_history": {
     "verified_on": "2026-12-30",
     "events": [
@@ -1926,12 +2221,12 @@
       }
     ],
     "term_counts": {
-      "price stability": {
-        "пауза": 1
-      },
       "inflation": {
         "пауза": 1,
         "повышение": 1
+      },
+      "price stability": {
+        "пауза": 1
       },
       "productivity": {
         "повышение": 2
@@ -2128,32 +2423,37 @@
       }
     ],
     "usage": "reference_only",
-    "collected_at": "2026-12-30T08:15:11.804784+00:00"
+    "collected_at": "2026-12-30T08:23:04.653449+00:00"
   },
   "history_quality": [
     {
       "series": "STLFSI4",
-      "status": "нет истории",
+      "as_of": "2026-12-18",
+      "status": "без флагов",
       "warnings": []
     },
     {
       "series": "A191RL1Q225SBEA",
-      "status": "нет истории",
+      "as_of": "2026-07-01",
+      "status": "без флагов",
       "warnings": []
     },
     {
       "series": "DTWEXBGS",
-      "status": "нет истории",
+      "as_of": "2026-12-24",
+      "status": "без флагов",
       "warnings": []
     },
     {
       "series": "PCEPI",
-      "status": "нет истории",
+      "as_of": "2026-11-01",
+      "status": "без флагов",
       "warnings": []
     },
     {
       "series": "DFEDTARU",
-      "status": "нет истории",
+      "as_of": "2026-12-29",
+      "status": "без флагов",
       "warnings": []
     }
   ]
