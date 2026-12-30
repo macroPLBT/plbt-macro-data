@@ -7,6 +7,7 @@ on:
       - config.yaml
       - tools/export_macro.py
       - tools/macro_regimes.py
+      - tools/macro_history_quality.py
       - tools/collect_fomc_survey.py
       - tools/collect_ecb_fx.py
       - tools/chair_history.py

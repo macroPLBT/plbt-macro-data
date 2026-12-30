@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.chair_history import link_speeches
+from tools.macro_history_quality import SERIES as HISTORY_SERIES, audit_history
 from tools.macro_regimes import (
     financial_stress_regime,
     growth_inflation_regime,
@@ -541,6 +542,7 @@ def build(db_path: Path) -> dict[str, Any]:
         regimes["rates"] = rate_cycle(_fred_history(connection, "DFEDTARU"))
         regimes["risk"] = financial_stress_regime(_fred_history(connection, "STLFSI4"),
                                                  _fred_history(connection, "DTWEXBGS"))
+        history_quality = [audit_history(s, _fred_history(connection, s)) for s in HISTORY_SERIES]
     metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
@@ -560,7 +562,8 @@ def build(db_path: Path) -> dict[str, Any]:
             "metrics": metrics, "sources": list(source_health.values()),
             "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
             "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics),
-            "chair_history": _chair_history(), "fx_reference": _fx_reference()}
+            "chair_history": _chair_history(), "fx_reference": _fx_reference(),
+            "history_quality": history_quality}
 
 
 def main() -> None:
