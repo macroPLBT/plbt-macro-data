@@ -481,6 +481,11 @@ def _central_bank_schedule() -> list[dict]:
     return upcoming(json.loads(path.read_text(encoding="utf-8")), datetime.now(UTC).date())
 
 
+def _central_bank_policy() -> dict | None:
+    path = ROOT / "data" / "central_bank_policy.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def _eurostat_ea() -> dict | None:
     path = ROOT / "data" / "eurostat_ea.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -651,6 +656,7 @@ def build(db_path: Path) -> dict[str, Any]:
               "market_regimes": regimes, "fomc_survey": _fomc_survey(metrics), "ecb_rates": _ecb_rates(),
               "bis_rates": _bis_rates(),
               "central_bank_schedule": _central_bank_schedule(),
+              "central_bank_policy": _central_bank_policy(),
               "policy_rate_comparison": compare_policy_rates(metrics, _ecb_rates(), _bis_rates()),
             "chair_history": _chair_history(), "fx_reference": _fx_reference(),
             "history_quality": history_quality}

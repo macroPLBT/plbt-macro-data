@@ -1,0 +1,53 @@
+{
+  "verified_on": "2026-12-30",
+  "banks": [
+    {
+      "id": "FED",
+      "name": "ФРС",
+      "last_decision_date": "2026-12-09",
+      "last_decision": "Повышение на 25 б.п.; диапазон стал 4,00–4,25%.",
+      "last_decision_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "expectation_as_of": "2026-10-19",
+      "expectation": "Опрос NY Fed предшествует декабрьскому повышению. Оценка на январь 2027 — около 4,125%; после фактического решения опрос устарел.",
+      "expectation_source": "https://www.newyorkfed.org/medialibrary/media/markets/survey/2026/oct-2026-data.xlsx",
+      "trajectory": "Последнее решение — повышение; FOMC не обязался следовать заданной траектории.",
+      "trajectory_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    },
+    {
+      "id": "ECB",
+      "name": "ЕЦБ",
+      "last_decision_date": "2026-12-17",
+      "last_decision": "Повышение ключевых ставок на 25 б.п.; депозитная ставка 2,75% с 23 декабря.",
+      "last_decision_source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "expectation_as_of": "2026-12-02",
+      "expectation": "Медиана опроса SMA: депозитная ставка 2,75% после заседания в феврале 2027 и 3,00% после мартовского заседания.",
+      "expectation_source": "https://www.ecb.europa.eu/stats/ecb_surveys/sma/shared/pdf/ecb.smar261218_december.pdf",
+      "trajectory": "Медиана SMA повышается с 2,75% в феврале до 3,00% в марте 2027; это опрос, не обещание ЕЦБ.",
+      "trajectory_source": "https://www.ecb.europa.eu/stats/ecb_surveys/sma/shared/pdf/ecb.smar261218_december.pdf"
+    },
+    {
+      "id": "BoE",
+      "name": "Банк Англии",
+      "last_decision_date": "2026-12-17",
+      "last_decision": "Ставка сохранена на 4,00%; голосование 5–4, четверо голосовали за повышение до 4,25%.",
+      "last_decision_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "expectation_as_of": "2026-12-04",
+      "expectation": "Опрос участников рынка: большинство ожидало повышения либо в декабре, либо в феврале; сроки не были уверенными. Декабрьское решение уже известно.",
+      "expectation_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "trajectory": "Комитет разделился 5–4; протокол указывает, что дальнейшее повышение возможно уже в феврале.",
+      "trajectory_source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+    },
+    {
+      "id": "BoJ",
+      "name": "Банк Японии",
+      "last_decision_date": "2026-12-18",
+      "last_decision": "Цель ставки overnight call повышена примерно с 1,25% до 1,50%; новая ставка действует с 21 декабря.",
+      "last_decision_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "expectation_as_of": null,
+      "expectation": "Нет сопоставимого свежего публичного опроса ожиданий по ставке перед следующим заседанием.",
+      "expectation_source": null,
+      "trajectory": "Последнее решение — повышение; дальнейший путь заранее не указан.",
+      "trajectory_source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+    }
+  ]
+}
