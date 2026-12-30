@@ -11,6 +11,8 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from tools.macro_regimes import growth_inflation_regime
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
     "BLS": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
@@ -479,6 +481,8 @@ def build(db_path: Path) -> dict[str, Any]:
         metrics.extend(_fed_sep_projection_metrics(connection))
         metrics.append(_pce_yoy_metric(connection))
         policy_factors = _fed_policy_factors(connection, metrics)
+        regimes = growth_inflation_regime(_fred_history(connection, "A191RL1Q225SBEA"),
+                                           _fred_history(connection, "PCEPI"))
     metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
@@ -496,7 +500,8 @@ def build(db_path: Path) -> dict[str, Any]:
         entry["status"] = "устарело" if entry["stale"] else "актуально"
     return {"schema_version": 1, "generated_at": datetime.now(UTC).isoformat(),
             "metrics": metrics, "sources": list(source_health.values()),
-            "policy_factors": policy_factors, "fomc_communications": _fomc_communications()}
+            "policy_factors": policy_factors, "fomc_communications": _fomc_communications(),
+            "market_regimes": regimes}
 
 
 def main() -> None:

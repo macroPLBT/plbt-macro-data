@@ -6,6 +6,7 @@ on:
     paths:
       - config.yaml
       - tools/export_macro.py
+      - tools/macro_regimes.py
       - tools/check_macro_quality.py
       - data/fomc_communications.json
   schedule:
