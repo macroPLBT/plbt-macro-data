@@ -1,0 +1,32 @@
+{
+  "previous": {
+    "date": "2026-10-28",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "vote_for": 10,
+    "vote_against": 2,
+    "signals": [
+      "hold",
+      "inflation_elevated",
+      "more_information"
+    ]
+  },
+  "current": {
+    "date": "2026-12-09",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "vote_for": 12,
+    "vote_against": 0,
+    "signals": [
+      "raise",
+      "inflation_elevated",
+      "policy_action"
+    ]
+  },
+  "added": [
+    "raise",
+    "policy_action"
+  ],
+  "removed": [
+    "hold",
+    "more_information"
+  ]
+}

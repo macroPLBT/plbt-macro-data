@@ -444,10 +444,13 @@ def _fomc_communications() -> dict[str, Any] | None:
     curated_minutes = data.get("minutes") or {}
     if minutes and minutes.get("meeting_date") == curated_minutes.get("meeting_date"):
         minutes["summary"] = curated_minutes.get("summary", [])
+    signals_path = ROOT / "data" / "fomc_statement_signals.json"
+    signals = json.loads(signals_path.read_text(encoding="utf-8")) if signals_path.exists() else None
     return {"verified_on": data.get("verified_on"), "verification": "curated",
             "chair": data.get("chair"), "previous": previous, "current": current,
             "comparison": comparison, "minutes": minutes or curated_minutes,
-            "sep_comparison": sep or data.get("sep_comparison"), "excerpt_diff": excerpt_diff}
+            "sep_comparison": sep or data.get("sep_comparison"), "excerpt_diff": excerpt_diff,
+            "statement_signals": signals}
 
 
 def _fomc_survey(metrics: list[dict[str, Any]], reference: date | None = None) -> dict | None:
