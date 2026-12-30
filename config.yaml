@@ -122,6 +122,7 @@ sources:
       - {id: STLFSI4, name: St. Louis Fed financial stress index, observation_start: "2024-01-01"}
       - {id: DFEDTARL, name: Federal funds target range lower limit, observation_start: "2024-01-01"}
       - {id: DFEDTARU, name: Federal funds target range upper limit, observation_start: "2024-01-01"}
+      - {id: FEDTARMD, name: FOMC median year-end federal funds rate projection (SEP), observation_start: "2024-01-01"}
       - {id: WALCL, name: Fed total assets (H.4.1 cross-check), observation_start: "2024-01-01"}
       - {id: WTREGEN, name: Treasury General Account (H.4.1 cross-check), observation_start: "2024-01-01"}
       - {id: WRESBAL, name: Reserve balances (H.4.1 cross-check), observation_start: "2024-01-01"}

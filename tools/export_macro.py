@@ -208,6 +208,51 @@ def _fed_policy_metrics(db: sqlite3.Connection) -> list[dict[str, Any]]:
     return result
 
 
+def _fed_sep_projection_metrics(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Export the latest official FOMC median year-end rate projections (SEP)."""
+    result: list[dict[str, Any]] = []
+    table_exists = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='fred_observations'"
+    ).fetchone()
+    for year in range(datetime.now(UTC).year, datetime.now(UTC).year + 4):
+        metric_id = f"FED_SEP_MEDIAN_{year}"
+        base = {
+            "id": metric_id,
+            "label": f"Медиана FOMC SEP на конец {year} года",
+            "value": None,
+            "unit": "%",
+            "status": "Нет данных",
+            "source": "Нет данных",
+        }
+        if not table_exists:
+            result.append(base)
+            continue
+        row = db.execute(
+            "SELECT observation_date,value_numeric,realtime_start,ingested_at_utc "
+            "FROM fred_observations WHERE series_id='FEDTARMD' AND value_numeric IS NOT NULL "
+            "AND observation_date LIKE ? ORDER BY realtime_start DESC,id DESC LIMIT 1",
+            (f"{year}-%",),
+        ).fetchone()
+        if not row:
+            result.append(base)
+            continue
+        checked = row["ingested_at_utc"]
+        try:
+            age = (datetime.now(UTC) - datetime.fromisoformat(checked.replace("Z", "+00:00"))).days
+        except (ValueError, AttributeError):
+            age = 181
+        result.append({
+            **base,
+            "value": float(row["value_numeric"]),
+            "as_of": row["realtime_start"],
+            "checked_at": checked,
+            "source": "Federal Reserve",
+            "source_url": "https://fred.stlouisfed.org/series/FEDTARMD",
+            "status": "устарело" if age > 180 else "актуально",
+        })
+    return result
+
+
 def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:
     schedule_path = ROOT / "data" / "fomc_schedule.json"
     missing = {
@@ -271,6 +316,7 @@ def build(db_path: Path) -> dict[str, Any]:
             for spec in specs
         ]
         metrics.extend(_fed_policy_metrics(connection))
+        metrics.extend(_fed_sep_projection_metrics(connection))
     metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
