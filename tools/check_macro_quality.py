@@ -27,7 +27,7 @@ BOUNDS: dict[str, tuple[float, float]] = {
     "FED_REVERSE_REPO_TOTAL": (0, 20_000_000),
     "FED_TOTAL_ASSETS": (0, 20_000_000),
 }
-VALID_STATUSES = {"актуально", "устарело", "Нет данных"}
+VALID_STATUSES = {"актуально", "устарело", "предварительно", "Нет данных"}
 
 
 def _when(value: Any) -> datetime | None:
@@ -85,17 +85,23 @@ def audit(snapshot: dict[str, Any], now: datetime | None = None) -> list[dict[st
             if status != "Нет данных":
                 add("error", "missing_status", "missing value must be marked Нет данных", metric_id)
             continue
-        if isinstance(value, bool):
-            add("error", "value_type", "value must be numeric or null", metric_id)
-            continue
-        try:
-            numeric_value = float(value)
-        except (TypeError, ValueError):
-            add("error", "value_type", "value must be numeric or null", metric_id)
-            continue
-        if not math.isfinite(numeric_value):
-            add("error", "value_type", "value must be finite", metric_id)
-            continue
+        if metric.get("value_type") == "text":
+            if not isinstance(value, str) or not value.strip():
+                add("error", "value_type", "text value must be a non-empty string", metric_id)
+                continue
+            numeric_value = None
+        else:
+            if isinstance(value, bool):
+                add("error", "value_type", "value must be numeric or null", metric_id)
+                continue
+            try:
+                numeric_value = float(value)
+            except (TypeError, ValueError):
+                add("error", "value_type", "value must be numeric or null", metric_id)
+                continue
+            if not math.isfinite(numeric_value):
+                add("error", "value_type", "value must be finite", metric_id)
+                continue
         if not isinstance(source, str) or not source or source == "Нет данных":
             add("error", "source", "present value needs a source", metric_id)
         if not isinstance(metric.get("source_url"), str) or not metric["source_url"].startswith("https://"):
@@ -120,6 +126,8 @@ def audit(snapshot: dict[str, Any], now: datetime | None = None) -> list[dict[st
         if status == "Нет данных":
             add("error", "value_status", "numeric value cannot be marked Нет данных", metric_id)
         out_of_bounds = (
+            numeric_value is not None
+            and
             metric_id in BOUNDS
             and not BOUNDS[metric_id][0] <= numeric_value <= BOUNDS[metric_id][1]
         )

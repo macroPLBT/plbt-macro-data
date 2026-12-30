@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 import sqlite3
+from contextlib import closing
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -16,18 +17,14 @@ SOURCES = {
     "Treasury": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
     "NY Fed": "https://markets.newyorkfed.org/",
     "Federal Reserve": "https://www.federalreserve.gov/",
+    "FRED": "https://fred.stlouisfed.org/",
 }
-
-
-def _latest_checked(db: sqlite3.Connection, snapshot_source: str) -> str | None:
-    row = db.execute(
-        "SELECT MAX(ingested_at_utc) FROM snapshots WHERE source=?", (snapshot_source,)
-    ).fetchone()
-    return row[0] if row and row[0] else None
 
 
 def _row(db: sqlite3.Connection, table: str, series_id: str) -> dict[str, Any] | None:
     if table == "observations":
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone():
+            return None
         row = db.execute(
             "SELECT o.value_numeric,o.period_year,o.period_code,o.ingested_at_utc,s.source "
             "FROM observations o JOIN snapshots s ON s.id=o.snapshot_id "
@@ -44,9 +41,10 @@ def _row(db: sqlite3.Connection, table: str, series_id: str) -> dict[str, Any] |
             else:
                 period = f"{row['period_year']}-{code}"
             return {"value": row["value_numeric"], "as_of": period,
-                    "checked_at": _latest_checked(db, row["source"]) or row["ingested_at_utc"],
-                    "source": row["source"]}
+                    "checked_at": row["ingested_at_utc"], "source": row["source"]}
     if table == "fred_observations":
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fred_observations'").fetchone():
+            return None
         row = db.execute(
             "SELECT f.value_numeric,f.observation_date,f.ingested_at_utc,s.source "
             "FROM fred_observations f JOIN snapshots s ON s.id=f.snapshot_id "
@@ -56,8 +54,7 @@ def _row(db: sqlite3.Connection, table: str, series_id: str) -> dict[str, Any] |
         ).fetchone()
         if row:
             return {"value": row["value_numeric"], "as_of": row["observation_date"],
-                    "checked_at": _latest_checked(db, row["source"]) or row["ingested_at_utc"],
-                    "source": row["source"]}
+                    "checked_at": row["ingested_at_utc"], "source": row["source"]}
     return None
 
 
@@ -73,8 +70,7 @@ def _derived(db: sqlite3.Connection, series_id: str) -> dict[str, Any] | None:
     if not row:
         return None
     return {"value": row["value_numeric"], "as_of": row["period_date"],
-            "checked_at": _latest_checked(db, "treasury_nominal") or row["calculated_at_utc"],
-            "source": "Treasury"}
+            "checked_at": row["calculated_at_utc"], "source": "Treasury"}
 
 
 def _metric(db: sqlite3.Connection, series_id: str, label: str, unit: str,
@@ -111,6 +107,9 @@ def _metric(db: sqlite3.Connection, series_id: str, label: str, unit: str,
 
 
 def _bls_yoy(db: sqlite3.Connection, series_id: str, label: str) -> dict[str, Any]:
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='observations'").fetchone():
+        return {"id": series_id, "label": label, "value": None, "unit": "% г/г",
+                "status": "Нет данных", "source": "Нет данных"}
     rows = db.execute(
         "SELECT o.period_year,o.period_code,o.value_numeric,o.ingested_at_utc,s.source "
         "FROM observations o JOIN snapshots s ON s.id=o.snapshot_id "
@@ -129,7 +128,7 @@ def _bls_yoy(db: sqlite3.Connection, series_id: str, label: str) -> dict[str, An
                 "status": "Нет данных", "source": "BLS", "as_of": newest_date.isoformat()}
     current_value = float(rows[0]["value_numeric"])
     prior_value = float(prior["value_numeric"])
-    checked = _latest_checked(db, rows[0]["source"]) or rows[0]["ingested_at_utc"]
+    checked = rows[0]["ingested_at_utc"]
     checked_at = datetime.fromisoformat(checked.replace("Z", "+00:00"))
     age = (datetime.now(UTC) - checked_at).days
     return {"id": series_id, "label": label,
@@ -139,8 +138,110 @@ def _bls_yoy(db: sqlite3.Connection, series_id: str, label: str) -> dict[str, An
             "status": "устарело" if age > 45 else "актуально"}
 
 
+def _fed_policy_metrics(db: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Export target bounds and the last observed change from official FRED series."""
+    missing_range = {
+        "id": "FED_POLICY_TARGET_RANGE", "label": "Целевой диапазон ставки ФРС",
+        "value": None, "unit": "%", "status": "Нет данных", "source": "Нет данных",
+    }
+    missing_change = {
+        "id": "FED_POLICY_LAST_CHANGE", "label": "Последнее изменение диапазона ФРС",
+        "value": None, "unit": "", "status": "Нет данных", "source": "Нет данных",
+    }
+    exists = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='fred_observations'"
+    ).fetchone()
+    if not exists:
+        return [missing_range, missing_change]
+
+    values: dict[str, dict[str, tuple[float, str]]] = {"DFEDTARL": {}, "DFEDTARU": {}}
+    for series_id in values:
+        rows = db.execute(
+            "SELECT observation_date,value_numeric,ingested_at_utc FROM fred_observations "
+            "WHERE series_id=? AND value_numeric IS NOT NULL "
+            "ORDER BY observation_date,realtime_start,id",
+            (series_id,),
+        ).fetchall()
+        for row in rows:
+            values[series_id][row[0]] = (float(row[1]), row[2])
+
+    common = sorted(set(values["DFEDTARL"]) & set(values["DFEDTARU"]))
+    if not common:
+        return [missing_range, missing_change]
+    paired = [
+        (day, values["DFEDTARL"][day][0], values["DFEDTARU"][day][0])
+        for day in common
+    ]
+    latest_day, lower, upper = paired[-1]
+    checked = max(values["DFEDTARL"][latest_day][1], values["DFEDTARU"][latest_day][1])
+    age = (datetime.now(UTC) - datetime.fromisoformat(checked.replace("Z", "+00:00"))).days
+    result = [{
+        "id": "FED_POLICY_TARGET_RANGE", "label": "Целевой диапазон ставки ФРС",
+        "value": f"{lower:.2f}–{upper:.2f}", "value_type": "text", "unit": "%", "as_of": latest_day,
+        "checked_at": checked, "source": "Federal Reserve",
+        "source_url": "https://fred.stlouisfed.org/series/DFEDTARL",
+        "status": "устарело" if age > 7 else "актуально",
+    }]
+
+    last_change = None
+    prior = None
+    for day, low, high in paired:
+        pair = (low, high)
+        if prior is not None and pair != prior:
+            last_change = (day, prior, pair)
+        prior = pair
+    if last_change is None:
+        result.append(missing_change)
+    else:
+        day, before, after = last_change
+        delta = ((after[0] + after[1]) - (before[0] + before[1])) / 2
+        direction = "Повышение" if delta > 0 else "Снижение" if delta < 0 else "Изменение"
+        change_checked = max(values["DFEDTARL"][day][1], values["DFEDTARU"][day][1])
+        change_age = (datetime.now(UTC) - datetime.fromisoformat(change_checked.replace("Z", "+00:00"))).days
+        result.append({
+            "id": "FED_POLICY_LAST_CHANGE", "label": "Последнее изменение диапазона ФРС",
+            "value": f"{direction} {abs(delta) * 100:.0f} б.п.", "value_type": "text", "unit": "", "as_of": day,
+            "checked_at": change_checked, "source": "Federal Reserve",
+            "source_url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
+            "status": "устарело" if change_age > 365 else "актуально",
+        })
+    return result
+
+
+def _next_fomc_metric(reference: date | None = None) -> dict[str, Any]:
+    schedule_path = ROOT / "data" / "fomc_schedule.json"
+    missing = {
+        "id": "FOMC_NEXT_MEETING", "label": "Следующее заседание FOMC",
+        "value": None, "unit": "", "status": "Нет данных", "source": "Нет данных",
+    }
+    if not schedule_path.exists():
+        return missing
+    schedule = json.loads(schedule_path.read_text(encoding="utf-8"))
+    reference = reference or datetime.now(UTC).date()
+    meetings = sorted(schedule.get("meetings", []), key=lambda item: item["start"])
+    meeting = next(
+        (item for item in meetings if date.fromisoformat(item["end"]) >= reference), None
+    )
+    if meeting is None:
+        return {**missing, "source": "Federal Reserve", "source_url": schedule.get("source"),
+                "as_of": schedule.get("last_verified_on")}
+    start = date.fromisoformat(meeting["start"])
+    end = date.fromisoformat(meeting["end"])
+    months = ("января", "февраля", "марта", "апреля", "мая", "июня",
+              "июля", "августа", "сентября", "октября", "ноября", "декабря")
+    value = f"{start.day}–{end.day} {months[start.month - 1]} {start.year}"
+    if not meeting.get("rate_decision", True):
+        value += " · без решения по ставке"
+    return {
+        "id": "FOMC_NEXT_MEETING", "label": "Следующее заседание FOMC",
+        "value": value, "value_type": "text", "unit": "", "as_of": schedule.get("last_verified_on"),
+        "checked_at": datetime.now(UTC).isoformat(), "source": "Federal Reserve",
+        "source_url": schedule.get("source"), "status": "предварительно",
+    }
+
+
 def build(db_path: Path) -> dict[str, Any]:
-    with sqlite3.connect(db_path) as connection:
+    with closing(sqlite3.connect(db_path)) as connection, connection:
         connection.row_factory = sqlite3.Row
         specs = [
             ("FED_IORB", "Ставка IORB", "%", "observations", 7),
@@ -169,6 +270,8 @@ def build(db_path: Path) -> dict[str, Any]:
              _metric(connection, *spec))
             for spec in specs
         ]
+        metrics.extend(_fed_policy_metrics(connection))
+    metrics.append(_next_fomc_metric())
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
         source = metric.get("source")
