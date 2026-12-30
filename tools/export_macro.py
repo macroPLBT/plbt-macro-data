@@ -484,6 +484,11 @@ def _eurostat_ea() -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def _japan_cpi() -> dict | None:
+    path = ROOT / "data" / "japan_cpi.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def _japan_gdp() -> dict | None:
     path = ROOT / "data" / "japan_gdp.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -614,7 +619,7 @@ def build(db_path: Path) -> dict[str, Any]:
     metrics.append(_next_fomc_metric())
     policy_factors.extend(ecb_policy_factors(_eurostat_ea(), _ecb_rates(), datetime.now(UTC).date()))
     policy_factors.extend(boe_policy_factors(_ons_uk(), _bis_rates(), datetime.now(UTC).date()))
-    policy_factors.extend(boj_policy_factors(_japan_gdp(), datetime.now(UTC).date()))
+    policy_factors.extend(boj_policy_factors(_japan_gdp(), datetime.now(UTC).date(), _japan_cpi()))
     source_health: dict[str, dict[str, Any]] = {}
     for metric in metrics:
         source = metric.get("source")

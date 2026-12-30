@@ -19,6 +19,7 @@ on:
       - tools/central_bank_schedule.py
       - tools/collect_eurostat_ea.py
       - tools/ecb_policy_factors.py
+      - tools/collect_japan_cpi.py
       - tools/collect_japan_gdp.py
       - tools/boj_policy_factors.py
       - tools/collect_ons_uk.py
@@ -92,6 +93,11 @@ jobs:
           if ! python -m tools.collect_eurostat_ea data/eurostat_ea.json; then
             echo "::warning::Eurostat unavailable; retaining previous observations."
           fi
+      - name: Collect Japan national CPI
+        run: |
+          if ! python -m tools.collect_japan_cpi data/japan_cpi.json; then
+            echo "::warning::Japan CPI unavailable; retaining previous observations."
+          fi
       - name: Collect Japan quarterly GDP
         run: |
           if ! python -m tools.collect_japan_gdp data/japan_gdp.json; then
@@ -127,7 +133,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add macro.json data/japan_gdp.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json
+          git add macro.json data/japan_cpi.json data/japan_gdp.json data/fomc_survey.json data/fx_reference.json data/fomc_sep.json data/fomc_minutes.json data/fomc_statement_signals.json data/ecb_rates.json data/bis_rates.json data/fed_chair.json data/eurostat_ea.json data/ons_uk.json
           git commit -m "Update macro data snapshot"
           git push
 

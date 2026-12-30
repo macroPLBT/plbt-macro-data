@@ -1,0 +1,25 @@
+{
+  "area": "JP",
+  "collected_at": "2026-12-30T04:47:32.867764+00:00",
+  "source": "https://www.stat.go.jp/data/cpi/1.html",
+  "csv_url": "https://www.stat.go.jp/data/cpi/2025/csv/zmi2025aa.csv",
+  "attribution": "Source: Statistics Bureau of Japan, national all-items CPI. Year-on-year changes derived from published indices.",
+  "points": [
+    {
+      "period": "2026-08",
+      "value": 1.89
+    },
+    {
+      "period": "2026-09",
+      "value": 2.15
+    },
+    {
+      "period": "2026-10",
+      "value": 2.33
+    },
+    {
+      "period": "2026-11",
+      "value": 2.52
+    }
+  ]
+}
