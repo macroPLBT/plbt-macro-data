@@ -4,12 +4,6 @@
   "method": "EURUSD direct; GBPUSD=EURUSD/EURGBP; USDJPY=EURJPY/EURUSD",
   "observations": [
     {
-      "date": "2026-07-14",
-      "EURUSD": 1.1405,
-      "GBPUSD": 1.33837939,
-      "USDJPY": 162.2183253
-    },
-    {
       "date": "2026-07-15",
       "EURUSD": 1.1406,
       "GBPUSD": 1.34041578,
@@ -722,8 +716,14 @@
       "EURUSD": 1.0662,
       "GBPUSD": 1.27818738,
       "USDJPY": 162.79309698
+    },
+    {
+      "date": "2026-12-30",
+      "EURUSD": 1.0597,
+      "GBPUSD": 1.26989263,
+      "USDJPY": 162.52713032
     }
   ],
   "usage": "reference_only",
-  "collected_at": "2026-12-30T08:33:17.126876+00:00"
+  "collected_at": "2026-12-31T07:31:35.928239+00:00"
 }
