@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T07:32:14.607872+00:00",
+  "generated_at": "2027-01-02T07:16:03.350110+00:00",
   "metrics": [
     {
       "id": "FED_IORB",
@@ -56,7 +56,7 @@
       "value": 3.73,
       "unit": "% г/г",
       "as_of": "2026-11-01",
-      "checked_at": "2027-01-01T07:31:36.190304Z",
+      "checked_at": "2027-01-02T07:15:24.092299Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -67,7 +67,7 @@
       "value": 2.93,
       "unit": "% г/г",
       "as_of": "2026-11-01",
-      "checked_at": "2027-01-01T07:31:36.190304Z",
+      "checked_at": "2027-01-02T07:15:24.092299Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -78,7 +78,7 @@
       "value": "4.0",
       "unit": "%",
       "as_of": "2026-11",
-      "checked_at": "2027-01-01T07:31:36.190304Z",
+      "checked_at": "2027-01-02T07:15:24.092299Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -89,7 +89,7 @@
       "value": "159209",
       "unit": "тыс. человек",
       "as_of": "2026-11",
-      "checked_at": "2027-01-01T07:31:36.190304Z",
+      "checked_at": "2027-01-02T07:15:24.092299Z",
       "source": "BLS",
       "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
       "status": "актуально"
@@ -124,7 +124,7 @@
       "value": "2954369",
       "unit": "млн USD",
       "as_of": "2026-12-30",
-      "checked_at": "2027-01-01T07:31:39.020868Z",
+      "checked_at": "2027-01-02T07:15:26.251137Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -135,7 +135,7 @@
       "value": "225",
       "unit": "млн USD",
       "as_of": "2026-12-30",
-      "checked_at": "2027-01-01T07:31:39.020868Z",
+      "checked_at": "2027-01-02T07:15:26.251137Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -146,7 +146,7 @@
       "value": "312000",
       "unit": "млн USD",
       "as_of": "2026-12-30",
-      "checked_at": "2027-01-01T07:31:39.020868Z",
+      "checked_at": "2027-01-02T07:15:26.251137Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -157,7 +157,7 @@
       "value": "6750637",
       "unit": "млн USD",
       "as_of": "2026-12-30",
-      "checked_at": "2027-01-01T07:31:39.020868Z",
+      "checked_at": "2027-01-02T07:15:26.251137Z",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/",
       "status": "актуально"
@@ -224,8 +224,8 @@
       "value": "26–27 января 2027",
       "value_type": "text",
       "unit": "",
-      "as_of": "2027-01-01",
-      "checked_at": "2027-01-01T07:32:14.606970+00:00",
+      "as_of": "2027-01-02",
+      "checked_at": "2027-01-02T07:16:03.349517+00:00",
       "source": "Federal Reserve",
       "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "status": "предварительно"
@@ -236,14 +236,14 @@
       "source": "BLS",
       "metrics": 4,
       "stale": 0,
-      "latest_checked_at": "2027-01-01T07:31:36.190304Z",
+      "latest_checked_at": "2027-01-02T07:15:24.092299Z",
       "status": "актуально"
     },
     {
       "source": "Federal Reserve",
       "metrics": 5,
       "stale": 0,
-      "latest_checked_at": "2027-01-01T07:32:14.606970+00:00",
+      "latest_checked_at": "2027-01-02T07:16:03.349517+00:00",
       "status": "актуально"
     }
   ],
@@ -375,7 +375,7 @@
       "label": "ЕЦБ · реальная ставка, приближение",
       "value": "-0.95 п.п.",
       "tilt": "не оценён",
-      "explanation": "Депозитная ставка 2.75% (2027-01-01) минус HICP 3.7% г/г (2026-11). Ожидания инфляции не учтены.",
+      "explanation": "Депозитная ставка 2.75% (2027-01-02) минус HICP 3.7% г/г (2026-11). Ожидания инфляции не учтены.",
       "as_of": "2026-11",
       "source": "Eurostat / ЕЦБ",
       "source_url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
@@ -630,7 +630,7 @@
         }
       ],
       "directory": "https://www.federalreserve.gov/aboutthefed/bios/board/default.htm",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     "previous": {
       "date": "2026-10-28",
@@ -1785,12 +1785,12 @@
     "rates": {
       "deposit": {
         "series": "FM.D.U2.EUR.4F.KR.DFR.LEV",
-        "observed_on": "2027-01-01",
+        "observed_on": "2027-01-02",
         "value": 2.75,
         "last_change": "2026-12-23",
         "changes": [
           {
-            "date": "2025-01-01",
+            "date": "2025-01-02",
             "value": 3.0
           },
           {
@@ -1825,12 +1825,12 @@
       },
       "refinancing": {
         "series": "FM.D.U2.EUR.4F.KR.MRR_RT.LEV",
-        "observed_on": "2027-01-01",
+        "observed_on": "2027-01-02",
         "value": 2.9,
         "last_change": "2026-12-23",
         "changes": [
           {
-            "date": "2025-01-01",
+            "date": "2025-01-02",
             "value": 3.15
           },
           {
@@ -1865,12 +1865,12 @@
       },
       "marginal": {
         "series": "FM.D.U2.EUR.4F.KR.MLFR.LEV",
-        "observed_on": "2027-01-01",
+        "observed_on": "2027-01-02",
         "value": 3.15,
         "last_change": "2026-12-23",
         "changes": [
           {
-            "date": "2025-01-01",
+            "date": "2025-01-02",
             "value": 3.4
           },
           {
@@ -1928,19 +1928,19 @@
       "bank": "ECB",
       "date": "2027-02-04",
       "source": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "bank": "BoE",
       "date": "2027-02-04",
       "source": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     },
     {
       "bank": "BoJ",
       "date": "2027-01-22",
       "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref260731a.pdf",
-      "verified_on": "2027-01-01"
+      "verified_on": "2027-01-02"
     }
   ],
   "central_bank_policy": {
@@ -1997,7 +1997,7 @@
     ]
   },
   "central_bank_heads": {
-    "verified_on": "2027-01-01",
+    "verified_on": "2027-01-02",
     "banks": {
       "FED": {
         "name": "Kevin Warsh",
@@ -2271,12 +2271,12 @@
       }
     ],
     "term_counts": {
+      "price stability": {
+        "пауза": 1
+      },
       "inflation": {
         "пауза": 1,
         "повышение": 1
-      },
-      "price stability": {
-        "пауза": 1
       },
       "productivity": {
         "повышение": 2
@@ -2473,7 +2473,7 @@
       }
     ],
     "usage": "reference_only",
-    "collected_at": "2027-01-01T07:32:12.105889+00:00"
+    "collected_at": "2027-01-02T07:15:59.845031+00:00"
   },
   "history_quality": [
     {
